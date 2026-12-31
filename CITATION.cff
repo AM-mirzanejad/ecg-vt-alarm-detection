@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this pipeline or documentation in your coursework or research, please cite this repository and the underlying PhysioNet VTaC v1.1 dataset."
+title: "ECG VT Alarm Detection: Zero-Leakage Clinical ML Pipeline on PhysioNet VTaC v1.1"
+version: 1.0.0
+date-released: 2026-12-31
+license: MIT
+type: software
+repository-code: "https://github.com/AM-mirzanejad/ecg-vt-alarm-detection"
+url: "https://github.com/AM-mirzanejad/ecg-vt-alarm-detection/blob/main/docs/README.fa.md"
+authors:
+  - name: "AM-mirzanejad"
+    alias: "AM-mirzanejad"
+keywords:
+  - ecg
+  - ventricular-tachycardia
+  - alarm-fatigue
+  - vtac
+  - physionet
+  - icu
+  - machine-learning
+  - smote
+  - cost-complexity-pruning
+  - wfdb
+references:
+  - type: conference-paper
+    title: "VTaC: A Benchmark Dataset of Ventricular Tachycardia Alarms from ICU Monitors"
+    authors:
+      - family-names: "Lehman"
+        given-names: "Li-wei H."
+    year: 2023
+    collection-title: "Advances in Neural Information Processing Systems (Datasets and Benchmarks Track)"
+    url: "https://physionet.org/content/vtac/1.1/"

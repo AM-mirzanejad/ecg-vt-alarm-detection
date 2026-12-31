@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Persian Documentation (README.fa.md)"
+    url: "https://github.com/AM-mirzanejad/ecg-vt-alarm-detection/blob/main/docs/README.fa.md"
+    about: "Step-by-step Persian overview, results, and links to all guides."
+  - name: "PhysioNet VTaC v1.1 Dataset"
+    url: "https://physionet.org/content/vtac/1.1/"
+    about: "Official open-access dataset source (CC BY-SA 4.0)."

@@ -1,0 +1,44 @@
+# Reference documentation of the verified parameters used in scripts/*.py.
+# Note: scripts currently define these defaults directly in Python CLI/constants;
+# this file provides a single human-readable snapshot for reproducibility audits.
+
+dataset:
+  name: "PhysioNet VTaC v1.1"
+  url: "https://physionet.org/content/vtac/1.1/"
+  license: "CC BY-SA 4.0"
+  total_events: 5037
+  total_patients: 2260
+  true_vt_events: 1441
+  false_vt_events: 3596
+  splits:
+    train: { events: 4060, patients: 1808, true_vt: 1163 }
+    val:   { events: 495,  patients: 226,  true_vt: 141 }
+    test:  { events: 482,  patients: 226,  true_vt: 137 }
+  patient_overlap: 0
+
+signal_preprocessing:
+  pre_alarm_cutoff_sec: 300
+  baseline_window_sec: [0, 240]
+  alarm_window_sec: [270, 300]
+  ecg_bandpass_hz: [0.5, 40.0]     # Leads II, V
+  pulse_bandpass_hz: [0.5, 8.0]    # PLETH, ABP
+  cross_corr_max_lag_sec: 0.6
+  extracted_shape: [5037, 78]      # 4 metadata + 74 signal features
+
+baselines_and_smote:
+  imputer: "median (train-only)"
+  scaler: "StandardScaler (train-only)"
+  smote_random_state: 42
+  threshold_grid: { start: 0.05, stop: 0.95, step: 0.05 }
+  clinical_safety_target_sens_val: 0.90
+
+ccp_decision_trees:
+  criterion: "entropy"
+  min_samples_leaf: 1
+  n_iterations: 1000
+  max_alphas: 16
+  sampling_modes: ["without_replacement", "with_replacement"]
+  evaluation_scope: "train + val only (4,555 events); test kept locked"
+  final_test_selected_alpha: 0.003341
+  final_test_selected_depth: 10
+  final_test_selected_leaves: 33

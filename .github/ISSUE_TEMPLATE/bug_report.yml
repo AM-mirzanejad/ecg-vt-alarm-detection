@@ -1,0 +1,44 @@
+name: "Bug Report"
+description: "Report a pipeline bug, incorrect metric, or README/RTL rendering issue."
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Please do **not** attach raw VTaC patient data, private audio recordings, or credentials.
+  - type: dropdown
+    id: step
+    attributes:
+      label: "Pipeline Step / Area"
+      options:
+        - "Feature extraction (scripts/extract_features.py)"
+        - "Baselines & SMOTE (scripts/run_baselines.py)"
+        - "1,000-iter CCP Trees (scripts/run_ccp_trees.py)"
+        - "Final Test Comparison (scripts/run_final_test.py)"
+        - "Core utilities (src/evaluation.py / src/plotting.py)"
+        - "Documentation / README / RTL alignment"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "What happened?"
+      description: "Describe the bug clearly and what you expected instead."
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: "Command & Error Output"
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: "Safety Checks"
+      options:
+        - label: "I confirmed no raw data or private files are attached."
+          required: true

@@ -21,7 +21,9 @@
   <img src="https://img.shields.io/badge/imbalanced--learn-0.14-10b981?style=flat-square&labelColor=0a1120" alt="imbalanced-learn"/>
   <img src="https://img.shields.io/badge/wfdb-7.2-22d3ee?style=flat-square&labelColor=0a1120" alt="wfdb"/>
   <img src="https://img.shields.io/badge/SciPy-1.18-60a5fa?style=flat-square&logo=scipy&logoColor=white&labelColor=0a1120" alt="SciPy"/>
-  <img src="https://img.shields.io/badge/License-CC_BY--SA_4.0-a78bfa?style=flat-square&labelColor=0a1120" alt="Dataset License CC BY-SA 4.0"/>
+  <a href="https://github.com/AM-mirzanejad/ecg-vt-alarm-detection/actions/workflows/ci.yml"><img src="https://github.com/AM-mirzanejad/ecg-vt-alarm-detection/actions/workflows/ci.yml/badge.svg" alt="CI Status"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Code_License-MIT-a78bfa?style=flat-square&labelColor=0a1120" alt="MIT Code License"/></a>
+  <img src="https://img.shields.io/badge/VTaC_Data-CC_BY--SA_4.0-64748b?style=flat-square&labelColor=0a1120" alt="Dataset License CC BY-SA 4.0"/>
 </p>
 
 <!-- Quick Jump Navigation -->
@@ -477,10 +479,16 @@ python scripts/run_final_test.py
 
 ```text
 ecg-vt-alarm-detection/
+├── .github/
+│   ├── ISSUE_TEMPLATE/       # Bug report & experiment YAML forms + quick links
+│   ├── workflows/ci.yml      # Syntax, unit tests, SVG/YAML & privacy CI checks
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   └── dependabot.yml        # Weekly pip & GitHub Actions dependency updates
 ├── assets/readme/
 │   ├── *.svg                 # 7 animated pure-SVG visuals (ICU hero, pipeline, metrics, trees)
 │   └── charts/               # 10 curated matplotlib result plots displayed in this README
-├── configs/                  # Reserved config directory (.gitkeep)
+├── configs/
+│   └── experiment.yaml       # Reference snapshot of verified pipeline parameters
 ├── data/                     # Git-ignored local datasets (raw/, processed/, splits/)
 ├── docs/
 │   ├── README.fa.md          # Standalone RTL Persian README twin
@@ -498,7 +506,15 @@ ecg-vt-alarm-detection/
 │   ├── __init__.py
 │   ├── evaluation.py         # Manual TP/TN/FP/FN metrics, threshold sweep, ROC/AUC
 │   └── plotting.py           # Confusion matrices, ROC, tradeoff & SMOTE plotting helpers
+├── tests/
+│   └── test_evaluation.py    # Zero-data unit tests for src/evaluation.py
 ├── .gitignore                # Ignores raw/processed data, outputs, archives & private audio
+├── CHANGELOG.md              # Version history (v1.0.0)
+├── CITATION.cff              # GitHub "Cite this repository" metadata (+ VTaC v1.1 ref)
+├── CODE_OF_CONDUCT.md        # Contributor Covenant v2.1
+├── CONTRIBUTING.md           # Zero-leakage, privacy & PR workflow guide
+├── LICENSE                   # MIT License (code); VTaC v1.1 noted separately as CC BY-SA 4.0
+├── SECURITY.md               # Vulnerability & sensitive data reporting policy
 ├── requirements.txt          # Python package constraints
 └── README.md
 ```
@@ -511,7 +527,7 @@ ecg-vt-alarm-detection/
 - **Pipeline entrypoints (in execution order):** [scripts/extract_features.py](scripts/extract_features.py) → [scripts/run_baselines.py](scripts/run_baselines.py) → [scripts/run_ccp_trees.py](scripts/run_ccp_trees.py) → [scripts/run_final_test.py](scripts/run_final_test.py).
 - **Leakage invariants to preserve:** Never read waveform data past `t = 300 s`; never share `record` (patient ID) across `train`/`val`/`test`; fit `SimpleImputer`, `StandardScaler`, and `SMOTE` strictly on `train`; tune thresholds and `ccp_alpha` strictly on `val` before touching `test`.
 - **Privacy & Git hygiene:** Raw/processed data (`data/raw/*`, `data/processed/*`), experiment artifacts (`outputs/*`), archives (`*.zip`), and private recordings (`*.m4a`, `*.mp3`, `*.wav`, `private/`) are excluded by `.gitignore`. Never stage them.
-- **Fast smoke check:** Run `python scripts/extract_features.py --limit 10` (requires `data/raw/`) or verify `src/evaluation.py` formulas against `outputs/final_test/test_summary.csv` when modifying metrics.
+- **Fast smoke check:** Run `python -m unittest discover -s tests -v` (no dataset needed), or `python scripts/extract_features.py --limit 10` (requires `data/raw/`).
 
 ---
 

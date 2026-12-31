@@ -1,0 +1,31 @@
+name: "Feature / Experiment"
+description: "Propose a new model, evaluation experiment, visualization, or Persian guide."
+title: "[Experiment]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: "Category"
+      options:
+        - "New model / benchmark experiment (e.g., 1,000-iter LR)"
+        - "Feature engineering / signal processing"
+        - "Visualization / presentation slides"
+        - "Persian documentation / translation"
+        - "Testing / CI / tooling"
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: "Goal & Motivation"
+      description: "What should this change achieve and which metric or reader benefits?"
+    validations:
+      required: true
+  - type: textarea
+    id: leakage
+    attributes:
+      label: "Zero-Leakage Plan"
+      description: "Confirm how train/val/test isolation, t <= 300 s, and val-only tuning are preserved."
+    validations:
+      required: false

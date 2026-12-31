@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Syntax, Unit Tests, SVGs & Privacy Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install lightweight test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy pandas scikit-learn pyyaml
+
+      - name: Byte-compile Python modules and scripts
+        run: python -m py_compile src/*.py scripts/*.py
+
+      - name: Run unit tests (src/evaluation.py)
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate SVG XML and YAML config
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          import yaml
+
+          svgs = sorted(Path("assets/readme").glob("*.svg"))
+          assert svgs, "No SVGs found under assets/readme"
+          for svg in svgs:
+              ET.parse(svg)
+          print(f"Validated {len(svgs)} SVG files.")
+
+          cfg = yaml.safe_load(Path("configs/experiment.yaml").read_text(encoding="utf-8"))
+          assert cfg["dataset"]["patient_overlap"] == 0
+          print("Validated configs/experiment.yaml.")
+          PY
+
+      - name: Enforce repository privacy hygiene
+        run: |
+          python - <<'PY'
+          import subprocess
+          import sys
+
+          files = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          forbidden_ext = (".m4a", ".mp3", ".wav", ".zip")
+          forbidden_pfx = ("data/raw/", "data/processed/", "outputs/", "private/", "share_zips/", "share_3_parts/")
+          bad = [
+              f for f in files
+              if not f.endswith("/.gitkeep")
+              and (f.lower().endswith(forbidden_ext) or f.startswith(forbidden_pfx))
+          ]
+          if bad:
+              print("FORBIDDEN TRACKED FILES:", bad, file=sys.stderr)
+              sys.exit(1)
+          print(f"Privacy check passed across {len(files)} tracked files.")
+          PY

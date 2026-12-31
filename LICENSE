@@ -19,12 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Third-party dataset & reference papers notice:
-- PhysioNet VTaC v1.1 dataset (not redistributed in this repository) is
-  licensed separately under CC BY-SA 4.0:
-  https://physionet.org/content/vtac/1.1/
-- Reference PDFs stored under docs/papers/ remain governed by their respective
-  publishers' and authors' open-access licenses.

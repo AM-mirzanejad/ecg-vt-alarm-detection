@@ -5,16 +5,17 @@
 
 <br/><br/>
 
-<!-- Verified Status & Tech Badges -->
+<!-- Language Switcher & Verified Status Badges -->
 <p align="center">
-  <a href="https://physionet.org/content/vtac/1.1/"><img src="https://img.shields.io/badge/Dataset-PhysioNet_VTaC_v1.1-22d3ee?style=for-the-badge&labelColor=0a1120" alt="Dataset VTaC v1.1"/></a>
-  <img src="https://img.shields.io/badge/Events-5%2C037_(2%2C260_pts)-10f5a0?style=for-the-badge&labelColor=0a1120" alt="5,037 events"/>
+  <img src="https://img.shields.io/badge/Language-English_(Active)-10f5a0?style=for-the-badge&labelColor=0a1120" alt="English Active"/>
+  <a href="docs/README.fa.md"><img src="https://img.shields.io/badge/%D8%B2%D8%A8%D8%A7%D9%86-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C_(%DA%A9%D9%84%DB%8C%DA%A9)-22d3ee?style=for-the-badge&labelColor=0a1120" alt="نسخه فارسی"/></a>
   <img src="https://img.shields.io/badge/Test_AUC-0.899_(RF%2BSMOTE)-10f5a0?style=for-the-badge&labelColor=0a1120" alt="Test AUC 0.899"/>
   <img src="https://img.shields.io/badge/Clinical_Sens-92.0%25_(thr%3D0.25)-ff4d6d?style=for-the-badge&labelColor=0a1120" alt="Clinical Sensitivity 92.0%"/>
   <img src="https://img.shields.io/badge/Data_Leakage-ZERO-fbbf24?style=for-the-badge&labelColor=0a1120" alt="Zero Data Leakage"/>
 </p>
 
 <p align="center">
+  <a href="https://physionet.org/content/vtac/1.1/"><img src="https://img.shields.io/badge/Dataset-PhysioNet_VTaC_v1.1-22d3ee?style=flat-square&labelColor=0a1120" alt="Dataset VTaC v1.1"/></a>
   <img src="https://img.shields.io/badge/Python-3.14-3776ab?style=flat-square&logo=python&logoColor=white&labelColor=0a1120" alt="Python"/>
   <img src="https://img.shields.io/badge/scikit--learn-1.10-f7931e?style=flat-square&logo=scikitlearn&logoColor=white&labelColor=0a1120" alt="scikit-learn"/>
   <img src="https://img.shields.io/badge/imbalanced--learn-0.14-10b981?style=flat-square&labelColor=0a1120" alt="imbalanced-learn"/>
@@ -30,9 +31,10 @@
   <a href="#-dataset--zero-leakage-split"><b>🫀 Dataset</b></a> •
   <a href="#-1000-iteration-ccp-decision-trees"><b>🌳 CCP Trees</b></a> •
   <a href="#-visual-gallery"><b>📈 Charts</b></a> •
-  <a href="#-persian-documentation-hub-راهنمای-فارسی"><b>📚 Docs (FA)</b></a> •
+  <a href="#-persian-documentation-hub"><b>📚 Docs</b></a> •
   <a href="#-quick-start"><b>🚀 Quick Start</b></a> •
-  <a href="#-ai-agent-navigation-guide"><b>🤖 AI Map</b></a>
+  <a href="#-ai-agent-navigation-guide"><b>🤖 AI Map</b></a> •
+  <a href="#-نسخه-فارسی"><b>🇮🇷 فارسی</b></a>
 </p>
 
 </div>
@@ -43,56 +45,207 @@
 
 ## 📊 Final Test Results
 
-<!-- Animated Radial Gauges & Bar Scoreboard -->
 <p align="center">
   <img src="assets/readme/metrics-showcase.svg" alt="Animated Official Test Set Scoreboard" width="100%"/>
 </p>
 
-All five models were evaluated **once** on the untouched official **VTaC v1.1 `test` split (`n = 482` events, `226` patients, `137` True VT, `345` False VT)**. Imputers, scalers, and `SMOTE` were fit strictly on `train` (`4,060`); high-sensitivity operating thresholds and `ccp_alpha` (`0.003341`, depth `10`, `33` leaves) were tuned strictly on `val` (`495`).
+All five models were evaluated **once** on the untouched official **VTaC v1.1 `test` split (`n = 482` events, `226` patients, `137` True VT, `345` False VT)**. Imputers, scalers, and `SMOTE` were fit strictly on `train` (`4,060`); high-sensitivity thresholds and `ccp_alpha` (`0.003341`, depth `10`, `33` leaves) were tuned strictly on `val` (`495`).
 
 ### Default Operating Threshold (`0.50`)
 
-| Model | AUC | Accuracy | Sensitivity | Specificity | Precision | F1 | `TP / TN / FP / FN` |
-|---|---:|---:|---:|---:|---:|---:|:---:|
-| **`RF + SMOTE`** ★ | **`0.8992`** | **`0.8485`** (`409/482`) | `0.6861` (`94/137`) | `0.9130` (`315/345`) | `0.7581` (`94/124`) | **`0.7203`** | `94 / 315 / 30 / 43` |
-| `RF` | `0.8920` | `0.8237` (`397/482`) | `0.4891` (`67/137`) | **`0.9565`** (`330/345`) | **`0.8171`** (`67/82`) | `0.6119` | `67 / 330 / 15 / 70` |
-| `LR` | `0.8255` | `0.7739` (`373/482`) | `0.4307` (`59/137`) | `0.9101` (`314/345`) | `0.6556` (`59/90`) | `0.5198` | `59 / 314 / 31 / 78` |
-| `LR + SMOTE` | `0.8175` | `0.7427` (`358/482`) | **`0.7956`** (`109/137`) | `0.7217` (`249/345`) | `0.5317` (`109/205`) | `0.6374` | `109 / 249 / 96 / 28` |
-| `Entropy DT (CCP)` | `0.7162` | `0.7386` (`356/482`) | `0.5255` (`72/137`) | `0.8232` (`284/345`) | `0.5414` (`72/133`) | `0.5333` | `72 / 284 / 61 / 65` |
+<table>
+  <thead>
+    <tr>
+      <th align="left">Model</th>
+      <th align="center">AUC</th>
+      <th align="center">Accuracy</th>
+      <th align="center">Sensitivity</th>
+      <th align="center">Specificity</th>
+      <th align="center">F1 / Prec</th>
+      <th align="center">2×2 Counts</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left"><b>RF + SMOTE ★</b></td>
+      <td align="center"><b>0.8992</b></td>
+      <td align="center"><b>84.9%</b><br/><sub>409/482</sub></td>
+      <td align="center">68.6%<br/><sub>94/137</sub></td>
+      <td align="center">91.3%<br/><sub>315/345</sub></td>
+      <td align="center"><b>0.720</b><br/><sub>P: 75.8%</sub></td>
+      <td align="center"><sub>TP 94 · TN 315<br/>FP 30 · FN 43</sub></td>
+    </tr>
+    <tr>
+      <td align="left"><code>RF</code></td>
+      <td align="center">0.8920</td>
+      <td align="center">82.4%<br/><sub>397/482</sub></td>
+      <td align="center">48.9%<br/><sub>67/137</sub></td>
+      <td align="center"><b>95.7%</b><br/><sub>330/345</sub></td>
+      <td align="center">0.612<br/><sub>P: 81.7%</sub></td>
+      <td align="center"><sub>TP 67 · TN 330<br/>FP 15 · FN 70</sub></td>
+    </tr>
+    <tr>
+      <td align="left"><code>LR</code></td>
+      <td align="center">0.8255</td>
+      <td align="center">77.4%<br/><sub>373/482</sub></td>
+      <td align="center">43.1%<br/><sub>59/137</sub></td>
+      <td align="center">91.0%<br/><sub>314/345</sub></td>
+      <td align="center">0.520<br/><sub>P: 65.6%</sub></td>
+      <td align="center"><sub>TP 59 · TN 314<br/>FP 31 · FN 78</sub></td>
+    </tr>
+    <tr>
+      <td align="left"><code>LR + SMOTE</code></td>
+      <td align="center">0.8175</td>
+      <td align="center">74.3%<br/><sub>358/482</sub></td>
+      <td align="center"><b>79.6%</b><br/><sub>109/137</sub></td>
+      <td align="center">72.2%<br/><sub>249/345</sub></td>
+      <td align="center">0.637<br/><sub>P: 53.2%</sub></td>
+      <td align="center"><sub>TP 109 · TN 249<br/>FP 96 · FN 28</sub></td>
+    </tr>
+    <tr>
+      <td align="left"><code>Entropy DT (CCP)</code></td>
+      <td align="center">0.7162</td>
+      <td align="center">73.9%<br/><sub>356/482</sub></td>
+      <td align="center">52.6%<br/><sub>72/137</sub></td>
+      <td align="center">82.3%<br/><sub>284/345</sub></td>
+      <td align="center">0.533<br/><sub>P: 54.1%</sub></td>
+      <td align="center"><sub>TP 72 · TN 284<br/>FP 61 · FN 65</sub></td>
+    </tr>
+  </tbody>
+</table>
 
-### Clinical Safety Mode (`val`-Selected High-Sensitivity Thresholds, target `Sens ≥ 0.90` on `val`)
+### Clinical Safety Mode (`val`-Selected Thresholds, target `Sens ≥ 0.90` on `val`)
 
-| Model | Threshold (`val`) | AUC | Accuracy | Sensitivity | Specificity | Precision | F1 | `TP / TN / FP / FN` |
-|---|---:|---:|---:|---:|---:|---:|---:|:---:|
-| **`RF`** ★ | **`0.25`** | `0.8920` | **`0.7261`** (`350/482`) | `0.9197` (`126/137`) | **`0.6493`** (`224/345`) | **`0.5101`** (`126/247`) | **`0.6562`** | `126 / 224 / 121 / 11` |
-| `RF + SMOTE` | `0.30` | **`0.8992`** | `0.7158` (`345/482`) | `0.9124` (`125/137`) | `0.6377` (`220/345`) | `0.5000` (`125/250`) | `0.6460` | `125 / 220 / 125 / 12` |
-| `LR + SMOTE` | `0.30` | `0.8175` | `0.6037` (`291/482`) | `0.9270` (`127/137`) | `0.4754` (`164/345`) | `0.4123` (`127/308`) | `0.5708` | `127 / 164 / 181 / 10` |
-| `LR` | `0.15` | `0.8255` | `0.5892` (`284/482`) | **`0.9635`** (`132/137`) | `0.4406` (`152/345`) | `0.4062` (`132/325`) | `0.5714` | `132 / 152 / 193 / 5` |
-| `Entropy DT (CCP)` | `0.10` | `0.7162` | `0.5145` (`248/482`) | `0.8029` (`110/137`) | `0.4000` (`138/345`) | `0.3470` (`110/317`) | `0.4846` | `110 / 138 / 207 / 27` |
+<table>
+  <thead>
+    <tr>
+      <th align="left">Model (<code>val</code> thr)</th>
+      <th align="center">AUC</th>
+      <th align="center">Accuracy</th>
+      <th align="center">Sensitivity</th>
+      <th align="center">Specificity</th>
+      <th align="center">F1 / Prec</th>
+      <th align="center">2×2 Counts</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left"><b>RF ★</b><br/><sub>thr = 0.25</sub></td>
+      <td align="center">0.8920</td>
+      <td align="center"><b>72.6%</b><br/><sub>350/482</sub></td>
+      <td align="center">92.0%<br/><sub>126/137</sub></td>
+      <td align="center"><b>64.9%</b><br/><sub>224/345</sub></td>
+      <td align="center"><b>0.656</b><br/><sub>P: 51.0%</sub></td>
+      <td align="center"><sub>TP 126 · TN 224<br/>FP 121 · FN 11</sub></td>
+    </tr>
+    <tr>
+      <td align="left"><code>RF + SMOTE</code><br/><sub>thr = 0.30</sub></td>
+      <td align="center"><b>0.8992</b></td>
+      <td align="center">71.6%<br/><sub>345/482</sub></td>
+      <td align="center">91.2%<br/><sub>125/137</sub></td>
+      <td align="center">63.8%<br/><sub>220/345</sub></td>
+      <td align="center">0.646<br/><sub>P: 50.0%</sub></td>
+      <td align="center"><sub>TP 125 · TN 220<br/>FP 125 · FN 12</sub></td>
+    </tr>
+    <tr>
+      <td align="left"><code>LR + SMOTE</code><br/><sub>thr = 0.30</sub></td>
+      <td align="center">0.8175</td>
+      <td align="center">60.4%<br/><sub>291/482</sub></td>
+      <td align="center">92.7%<br/><sub>127/137</sub></td>
+      <td align="center">47.5%<br/><sub>164/345</sub></td>
+      <td align="center">0.571<br/><sub>P: 41.2%</sub></td>
+      <td align="center"><sub>TP 127 · TN 164<br/>FP 181 · FN 10</sub></td>
+    </tr>
+    <tr>
+      <td align="left"><code>LR</code><br/><sub>thr = 0.15</sub></td>
+      <td align="center">0.8255</td>
+      <td align="center">58.9%<br/><sub>284/482</sub></td>
+      <td align="center"><b>96.4%</b><br/><sub>132/137</sub></td>
+      <td align="center">44.1%<br/><sub>152/345</sub></td>
+      <td align="center">0.571<br/><sub>P: 40.6%</sub></td>
+      <td align="center"><sub>TP 132 · TN 152<br/>FP 193 · FN 5</sub></td>
+    </tr>
+    <tr>
+      <td align="left"><code>Entropy DT (CCP)</code><br/><sub>thr = 0.10</sub></td>
+      <td align="center">0.7162</td>
+      <td align="center">51.5%<br/><sub>248/482</sub></td>
+      <td align="center">80.3%<br/><sub>110/137</sub></td>
+      <td align="center">40.0%<br/><sub>138/345</sub></td>
+      <td align="center">0.485<br/><sub>P: 34.7%</sub></td>
+      <td align="center"><sub>TP 110 · TN 138<br/>FP 207 · FN 27</sub></td>
+    </tr>
+  </tbody>
+</table>
 
 <details>
 <summary><b>🔎 Expand: Validation Split Results (`val`, `n = 495`) & Real `test` Event Case Studies</b></summary>
 
 #### Validation Set (`val`: `495` events, `141` True VT, `354` False VT)
 
-| Model | Mode | Threshold | AUC | Accuracy | Sensitivity | Specificity | F1 |
-|---|---|---:|---:|---:|---:|---:|---:|
-| `LR` | `default_0.50` | `0.50` | `0.771` | `0.768` (`380/495`) | `0.369` (`52/141`) | `0.927` (`328/354`) | `0.475` |
-| `LR` | `high_sens_90` | `0.15` | `0.771` | `0.578` (`286/495`) | `0.901` (`127/141`) | `0.449` (`159/354`) | `0.549` |
-| `RF` | `default_0.50` | `0.50` | **`0.882`** | **`0.836`** (`414/495`) | `0.518` (`73/141`) | **`0.963`** (`341/354`) | `0.643` |
-| `RF` | `high_sens_90` | `0.25` | **`0.882`** | `0.735` (`364/495`) | **`0.908`** (`128/141`) | `0.667` (`236/354`) | **`0.661`** |
-| `LR + SMOTE` | `default_0.50` | `0.50` | `0.773` | `0.731` (`362/495`) | `0.730` (`103/141`) | `0.732` (`259/354`) | `0.608` |
-| `LR + SMOTE` | `high_sens_90` | `0.30` | `0.773` | `0.592` (`293/495`) | `0.901` (`127/141`) | `0.469` (`166/354`) | `0.557` |
-| `RF + SMOTE` | `default_0.50` | `0.50` | `0.865` | `0.804` (`398/495`) | `0.638` (`90/141`) | `0.870` (`308/354`) | `0.650` |
-| `RF + SMOTE` | `high_sens_90` | `0.30` | `0.865` | `0.729` (`361/495`) | `0.901` (`127/141`) | `0.661` (`234/354`) | `0.655` |
+<table>
+  <thead>
+    <tr>
+      <th align="left">Model (Mode)</th>
+      <th align="center">Thr</th>
+      <th align="center">AUC</th>
+      <th align="center">Accuracy</th>
+      <th align="center">Sensitivity</th>
+      <th align="center">Specificity</th>
+      <th align="center">F1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td align="left"><code>LR</code> <sub>default</sub></td><td align="center">0.50</td><td align="center">0.771</td><td align="center">76.8%<br/><sub>380/495</sub></td><td align="center">36.9%<br/><sub>52/141</sub></td><td align="center">92.7%<br/><sub>328/354</sub></td><td align="center">0.475</td></tr>
+    <tr><td align="left"><code>LR</code> <sub>high_sens</sub></td><td align="center">0.15</td><td align="center">0.771</td><td align="center">57.8%<br/><sub>286/495</sub></td><td align="center">90.1%<br/><sub>127/141</sub></td><td align="center">44.9%<br/><sub>159/354</sub></td><td align="center">0.549</td></tr>
+    <tr><td align="left"><b>RF</b> <sub>default</sub></td><td align="center">0.50</td><td align="center"><b>0.882</b></td><td align="center"><b>83.6%</b><br/><sub>414/495</sub></td><td align="center">51.8%<br/><sub>73/141</sub></td><td align="center"><b>96.3%</b><br/><sub>341/354</sub></td><td align="center">0.643</td></tr>
+    <tr><td align="left"><b>RF</b> <sub>high_sens</sub></td><td align="center">0.25</td><td align="center"><b>0.882</b></td><td align="center">73.5%<br/><sub>364/495</sub></td><td align="center"><b>90.8%</b><br/><sub>128/141</sub></td><td align="center">66.7%<br/><sub>236/354</sub></td><td align="center"><b>0.661</b></td></tr>
+    <tr><td align="left"><code>LR + SMOTE</code> <sub>default</sub></td><td align="center">0.50</td><td align="center">0.773</td><td align="center">73.1%<br/><sub>362/495</sub></td><td align="center">73.0%<br/><sub>103/141</sub></td><td align="center">73.2%<br/><sub>259/354</sub></td><td align="center">0.608</td></tr>
+    <tr><td align="left"><code>LR + SMOTE</code> <sub>high_sens</sub></td><td align="center">0.30</td><td align="center">0.773</td><td align="center">59.2%<br/><sub>293/495</sub></td><td align="center">90.1%<br/><sub>127/141</sub></td><td align="center">46.9%<br/><sub>166/354</sub></td><td align="center">0.557</td></tr>
+    <tr><td align="left"><code>RF + SMOTE</code> <sub>default</sub></td><td align="center">0.50</td><td align="center">0.865</td><td align="center">80.4%<br/><sub>398/495</sub></td><td align="center">63.8%<br/><sub>90/141</sub></td><td align="center">87.0%<br/><sub>308/354</sub></td><td align="center">0.650</td></tr>
+    <tr><td align="left"><code>RF + SMOTE</code> <sub>high_sens</sub></td><td align="center">0.30</td><td align="center">0.865</td><td align="center">72.9%<br/><sub>361/495</sub></td><td align="center">90.1%<br/><sub>127/141</sub></td><td align="center">66.1%<br/><sub>234/354</sub></td><td align="center">0.655</td></tr>
+  </tbody>
+</table>
 
-#### Three Concrete Official `test` Predictions (from `FINAL_TEST_COMPARISON_FA.md`)
+#### Three Concrete Official `test` Predictions (from [FINAL_TEST_COMPARISON_FA.md](docs/FINAL_TEST_COMPARISON_FA.md))
 
-| Event | Ground Truth | `LR` | `RF` | `LR+SMOTE` | `RF+SMOTE` | `DT (CCP)` | Takeaway |
-|---|:---:|---:|---:|---:|---:|---:|---|
-| `105bad_0007` | **True VT (`1`)** | `0.553` | `0.587` | `0.774` | **`0.930`** | `0.241` | Ensemble beats single pruned tree |
-| `195fb9_0053` | **False VT (`0`)** | `0.073` | `0.047` | `0.132` | `0.067` | `0.024` | All 5 models confidently suppress noise |
-| `0613e6_0314` | **True VT (`1`)** | `0.302` | `0.360` | `0.507` | `0.380` | `0.571` | Saved by `val`-tuned thresholds (`0.15 / 0.25 / 0.30`) |
+<table>
+  <thead>
+    <tr>
+      <th align="left">Event</th>
+      <th align="center">Label</th>
+      <th align="center">LR / RF</th>
+      <th align="center">LR+SM / RF+SM</th>
+      <th align="center">DT (CCP)</th>
+      <th align="left">Takeaway</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left"><code>105bad_0007</code></td>
+      <td align="center"><b>True VT (1)</b></td>
+      <td align="center">0.553 / 0.587</td>
+      <td align="center">0.774 / <b>0.930</b></td>
+      <td align="center">0.241</td>
+      <td align="left">Ensemble beats single pruned tree</td>
+    </tr>
+    <tr>
+      <td align="left"><code>195fb9_0053</code></td>
+      <td align="center"><b>False VT (0)</b></td>
+      <td align="center">0.073 / 0.047</td>
+      <td align="center">0.132 / 0.067</td>
+      <td align="center">0.024</td>
+      <td align="left">All 5 models suppress noise</td>
+    </tr>
+    <tr>
+      <td align="left"><code>0613e6_0314</code></td>
+      <td align="center"><b>True VT (1)</b></td>
+      <td align="center">0.302 / 0.360</td>
+      <td align="center">0.507 / 0.380</td>
+      <td align="center">0.571</td>
+      <td align="left">Saved by <code>val</code> safety thresholds</td>
+    </tr>
+  </tbody>
+</table>
 
 </details>
 
@@ -115,7 +268,6 @@ flowchart LR
     PLOT["src/plotting.py\n(CM, ROC, Tradeoff, SMOTE)"] --> BASE & FIN
 ```
 
-**Why this pipeline is strictly leak-free:**
 - **Temporal causality:** Only pre-alarm segments (`t ≤ 300 s`) are read (`baseline: 0–240 s`, `alarm: 270–300 s`).
 - **Patient-level isolation:** Zero overlapping patient IDs across `train`, `val`, and `test` (asserted in code).
 - **Train-only fitting:** `SimpleImputer(strategy="median")`, `StandardScaler()`, and `SMOTE(random_state=42)` (`train`: `4,060 → 5,794`) fit exclusively on `train`.
@@ -143,16 +295,25 @@ flowchart LR
 
 On `train + val` (`4,555` events, `2,034` patients; `test` remained locked), `scripts/run_ccp_trees.py` ran **1,000 patient-level repetitions** comparing **without-replacement (holdout)** vs. **with-replacement (bootstrap)** sampling with `DecisionTreeClassifier(criterion="entropy", min_samples_leaf=1)` and inner-validation `CCP` pruning (`ccp_alpha`).
 
-| Metric | `without_replacement` (`mean ± 1.96×std`) | `with_replacement` (`mean ± 1.96×std`) |
-|---|---:|---:|
-| **AUC** | **`0.7331 ± 0.0805`** | `0.6953 ± 0.1347` |
-| **Accuracy** | **`0.7413 ± 0.0408`** | `0.7302 ± 0.0325` |
-| **Sensitivity** | **`0.4593 ± 0.1877`** | `0.4015 ± 0.2979` |
-| **Specificity** | `0.8549 ± 0.0765` | **`0.8630 ± 0.1147`** |
-| **Precision** | **`0.5528 ± 0.1678`** | `0.4919 ± 0.3258` |
-| **F1-score** | **`0.4968 ± 0.1584`** | `0.4364 ± 0.2957` |
-| `best_alpha` | `0.0051 ± 0.0113` | `0.0110 ± 0.0266` |
-| Depth / Leaves (mean) | `11.00 / 47.79` | `9.21 / 34.82` |
+<table>
+  <thead>
+    <tr>
+      <th align="left">Metric</th>
+      <th align="center"><code>without_replacement</code><br/><sub>mean ± 1.96×std</sub></th>
+      <th align="center"><code>with_replacement</code><br/><sub>mean ± 1.96×std</sub></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td align="left"><b>AUC</b></td><td align="center"><b>0.7331 ± 0.0805</b></td><td align="center">0.6953 ± 0.1347</td></tr>
+    <tr><td align="left"><b>Accuracy</b></td><td align="center"><b>0.7413 ± 0.0408</b></td><td align="center">0.7302 ± 0.0325</td></tr>
+    <tr><td align="left"><b>Sensitivity</b></td><td align="center"><b>0.4593 ± 0.1877</b></td><td align="center">0.4015 ± 0.2979</td></tr>
+    <tr><td align="left"><b>Specificity</b></td><td align="center">0.8549 ± 0.0765</td><td align="center"><b>0.8630 ± 0.1147</b></td></tr>
+    <tr><td align="left"><b>Precision</b></td><td align="center"><b>0.5528 ± 0.1678</b></td><td align="center">0.4919 ± 0.3258</td></tr>
+    <tr><td align="left"><b>F1-score</b></td><td align="center"><b>0.4968 ± 0.1584</b></td><td align="center">0.4364 ± 0.2957</td></tr>
+    <tr><td align="left"><code>best_alpha</code></td><td align="center">0.0051 ± 0.0113</td><td align="center">0.0110 ± 0.0266</td></tr>
+    <tr><td align="left">Depth / Leaves (mean)</td><td align="center">11.00 / 47.79</td><td align="center">9.21 / 34.82</td></tr>
+  </tbody>
+</table>
 
 > **Interpretability insight:** While an ensemble (`RF + SMOTE`, `AUC 0.899`) dominates raw accuracy, a single pruned Entropy DT reveals the dominant physiological cues: **dominant frequency (`II_alarm_dom_freq`, 80.3% of roots)**, **waveform oscillation rate (`II_alarm_zcr`, 43.5% of Level 2)**, **ECG–PLETH coupling (`corr_II_PLETH_max`, 21.4% of Level 2)**, and **morphology kurtosis (`II_alarm_kurt`, 33.8% of Level 3)**. Note: `±` values above are `1.96 × std` (not variance).
 
@@ -196,28 +357,46 @@ On `train + val` (`4,555` events, `2,034` patients; `test` remained locked), `sc
 
 <img src="assets/readme/animated-divider.svg" alt="" width="100%"/>
 
-## 📚 Persian Documentation Hub (راهنمای فارسی)
+## 📚 Persian Documentation Hub
 
-All steps are documented from zero to hero in plain, beginner-friendly Persian with verified numbers and real dataset examples:
+All steps are documented from zero to hero in plain, beginner-friendly Persian with verified numbers and real dataset examples (see also the standalone RTL page [docs/README.fa.md](docs/README.fa.md)):
 
-| Step | Persian Guide | What It Covers |
-|---|---|---|
-| **Dataset** | [DATASET_GUIDE_FA.md](docs/DATASET_GUIDE_FA.md) | `VTaC v1.1` structure, splits, labels & waveform files |
-| **Feature Extraction** | [FEATURE_EXTRACTION_GUIDE_FA.md](docs/FEATURE_EXTRACTION_GUIDE_FA.md) | All `78` columns, DSP pipeline & 3 real examples |
-| **Baselines & SMOTE** | [BASELINES_AND_SMOTE_GUIDE_FA.md](docs/BASELINES_AND_SMOTE_GUIDE_FA.md) | `LR`, `RF`, manual metrics, threshold sweep, `SMOTE` & 3 `val` examples |
-| **1,000× CCP Trees** | [CCP_TREE_1000_GUIDE_FA.md](docs/CCP_TREE_1000_GUIDE_FA.md) | Holdout vs. bootstrap, `std` vs. variance, Level 1–3 histograms |
-| **Final Test Audit** | [FINAL_TEST_COMPARISON_FA.md](docs/FINAL_TEST_COMPARISON_FA.md) | Locked `test` comparison across all 5 models & 3 real cases |
-| **Papers Index** | [docs/papers_fa/README.md](docs/papers_fa/README.md) | Guided index for the 4 reference papers & Persian translations |
+<table>
+  <thead>
+    <tr>
+      <th align="left">Step</th>
+      <th align="left">Persian Guide</th>
+      <th align="left">What It Covers</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td align="left"><b>Dataset</b></td><td align="left"><a href="docs/DATASET_GUIDE_FA.md">DATASET_GUIDE_FA.md</a></td><td align="left"><code>VTaC v1.1</code> structure, splits, labels &amp; waveform files</td></tr>
+    <tr><td align="left"><b>Feature Extraction</b></td><td align="left"><a href="docs/FEATURE_EXTRACTION_GUIDE_FA.md">FEATURE_EXTRACTION_GUIDE_FA.md</a></td><td align="left">All <code>78</code> columns, DSP pipeline &amp; 3 real examples</td></tr>
+    <tr><td align="left"><b>Baselines &amp; SMOTE</b></td><td align="left"><a href="docs/BASELINES_AND_SMOTE_GUIDE_FA.md">BASELINES_AND_SMOTE_GUIDE_FA.md</a></td><td align="left"><code>LR</code>, <code>RF</code>, manual metrics, sweep, <code>SMOTE</code> &amp; 3 <code>val</code> cases</td></tr>
+    <tr><td align="left"><b>1,000× CCP Trees</b></td><td align="left"><a href="docs/CCP_TREE_1000_GUIDE_FA.md">CCP_TREE_1000_GUIDE_FA.md</a></td><td align="left">Holdout vs. bootstrap, <code>std</code> vs. variance, Level 1–3 histograms</td></tr>
+    <tr><td align="left"><b>Final Test Audit</b></td><td align="left"><a href="docs/FINAL_TEST_COMPARISON_FA.md">FINAL_TEST_COMPARISON_FA.md</a></td><td align="left">Locked <code>test</code> comparison across 5 models &amp; 3 real cases</td></tr>
+    <tr><td align="left"><b>Papers Index</b></td><td align="left"><a href="docs/papers_fa/README.md">docs/papers_fa/README.md</a></td><td align="left">Guided index for the 4 reference papers &amp; translations</td></tr>
+  </tbody>
+</table>
 
 <details>
 <summary><b>📄 Reference Papers & Persian Translations (4 Open-Access Papers)</b></summary>
 
-| # | Original PDF | Beginner-Friendly Persian Guide |
-|---|---|---|
-| 1 | [01_Lehman_2023_VTaC_NeurIPS.pdf](docs/papers/01_Lehman_2023_VTaC_NeurIPS.pdf) | [01_Lehman_2023_VTaC_NeurIPS_FA.md](docs/papers_fa/01_Lehman_2023_VTaC_NeurIPS_FA.md) |
-| 2 | [02_Farayola_2025_Reducing_False_VT_Alarms_ML.pdf](docs/papers/02_Farayola_2025_Reducing_False_VT_Alarms_ML.pdf) | [02_Farayola_2025_Reducing_False_VT_Alarms_ML_FA.md](docs/papers_fa/02_Farayola_2025_Reducing_False_VT_Alarms_ML_FA.md) |
-| 3 | [03_Papastathopoulos_2026_Physics_Informed_DL_VT.pdf](docs/papers/03_Papastathopoulos_2026_Physics_Informed_DL_VT.pdf) | [03_Papastathopoulos_2026_Physics_Informed_DL_VT_FA.md](docs/papers_fa/03_Papastathopoulos_2026_Physics_Informed_DL_VT_FA.md) |
-| 4 | [04_Wu_2026_SL_S4Wave_TMLR.pdf](docs/papers/04_Wu_2026_SL_S4Wave_TMLR.pdf) | [04_Wu_2026_SL_S4Wave_TMLR_FA.md](docs/papers_fa/04_Wu_2026_SL_S4Wave_TMLR_FA.md) |
+<table>
+  <thead>
+    <tr>
+      <th align="center">#</th>
+      <th align="left">Original PDF</th>
+      <th align="left">Persian Guide</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td align="center">1</td><td align="left"><a href="docs/papers/01_Lehman_2023_VTaC_NeurIPS.pdf">01_Lehman_2023_VTaC_NeurIPS.pdf</a></td><td align="left"><a href="docs/papers_fa/01_Lehman_2023_VTaC_NeurIPS_FA.md">01_Lehman_2023_VTaC_NeurIPS_FA.md</a></td></tr>
+    <tr><td align="center">2</td><td align="left"><a href="docs/papers/02_Farayola_2025_Reducing_False_VT_Alarms_ML.pdf">02_Farayola_2025_Reducing_False_VT_Alarms_ML.pdf</a></td><td align="left"><a href="docs/papers_fa/02_Farayola_2025_Reducing_False_VT_Alarms_ML_FA.md">02_Farayola_2025_Reducing_False_VT_Alarms_ML_FA.md</a></td></tr>
+    <tr><td align="center">3</td><td align="left"><a href="docs/papers/03_Papastathopoulos_2026_Physics_Informed_DL_VT.pdf">03_Papastathopoulos_2026_Physics_Informed_DL_VT.pdf</a></td><td align="left"><a href="docs/papers_fa/03_Papastathopoulos_2026_Physics_Informed_DL_VT_FA.md">03_Papastathopoulos_2026_Physics_Informed_DL_VT_FA.md</a></td></tr>
+    <tr><td align="center">4</td><td align="left"><a href="docs/papers/04_Wu_2026_SL_S4Wave_TMLR.pdf">04_Wu_2026_SL_S4Wave_TMLR.pdf</a></td><td align="left"><a href="docs/papers_fa/04_Wu_2026_SL_S4Wave_TMLR_FA.md">04_Wu_2026_SL_S4Wave_TMLR_FA.md</a></td></tr>
+  </tbody>
+</table>
 
 </details>
 
@@ -269,6 +448,7 @@ ecg-vt-alarm-detection/
 ├── configs/                  # Reserved config directory (.gitkeep)
 ├── data/                     # Git-ignored local datasets (raw/, processed/, splits/)
 ├── docs/
+│   ├── README.fa.md          # Standalone RTL Persian README twin
 │   ├── *_FA.md               # 5 beginner-friendly Persian step-by-step guides
 │   ├── papers/               # 4 open-access reference PDFs
 │   └── papers_fa/            # Persian guides & index for all 4 papers
@@ -304,6 +484,53 @@ ecg-vt-alarm-detection/
 - [x] Course baselines (`LR`, `RF`), threshold sweep (`0.05–0.95`), `ROC/AUC`, and `SMOTE` (`val`)
 - [x] 2 × 1,000-iteration Entropy DT (`CCP` pruning) with holdout vs. bootstrap & Level 1–3 histograms
 - [x] Final fair single-unlock evaluation across all 5 models on official `test` (`n = 482`)
+
+<img src="assets/readme/animated-divider.svg" alt="" width="100%"/>
+
+## 🇮🇷 نسخه فارسی
+
+<details>
+<summary><b>برای نمایش خلاصه فارسی کامل و راست‌چین اینجا کلیک کنید (Persian Version — Click to Expand)</b></summary>
+
+<div dir="rtl">
+
+### هدف پروژه به زبان ساده
+حدود **۷۱.۴٪** (`3,596` از `5,037`) از آلارم‌های تاکی‌کاردی بطنی (`VT`) در بخش `ICU` **کاذب** هستند. این پروژه با بررسی سیگنال‌های **فقط قبل از ثانیه `300`** (`II`، `V`، `PLETH`، `ABP`) روی دیتاست رسمی **`VTaC v1.1`**، آلارم واقعی (`1`) را از کاذب (`0`) تشخیص می‌دهد — بدون هیچ بیمار مشترک بین `train` (`4,060`)، `val` (`495`) و `test` (`482`).
+
+### خلاصه نتایج نهایی روی داده رسمی `test` (`n = 482`: `137` واقعی، `345` کاذب)
+
+<table>
+  <thead>
+    <tr>
+      <th align="right">مدل (آستانه)</th>
+      <th align="center">AUC</th>
+      <th align="center">دقت کل</th>
+      <th align="center">حساسیت</th>
+      <th align="center">ویژگی</th>
+      <th align="center">F1</th>
+      <th align="center">TP / TN / FP / FN</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td align="right"><b>RF + SMOTE ★</b> <sub>(0.50)</sub></td><td align="center"><b>0.899</b></td><td align="center"><b>84.9%</b></td><td align="center">68.6%</td><td align="center">91.3%</td><td align="center"><b>0.720</b></td><td align="center"><sub>94 / 315 / 30 / 43</sub></td></tr>
+    <tr><td align="right"><b>RF ایمنی بالینی ★</b> <sub>(0.25)</sub></td><td align="center">0.892</td><td align="center">72.6%</td><td align="center"><b>92.0%</b></td><td align="center">64.9%</td><td align="center">0.656</td><td align="center"><sub>126 / 224 / 121 / 11</sub></td></tr>
+    <tr><td align="right"><code>RF</code> <sub>(0.50)</sub></td><td align="center">0.892</td><td align="center">82.4%</td><td align="center">48.9%</td><td align="center"><b>95.7%</b></td><td align="center">0.612</td><td align="center"><sub>67 / 330 / 15 / 70</sub></td></tr>
+    <tr><td align="right"><code>LR</code> <sub>(0.15)</sub></td><td align="center">0.825</td><td align="center">58.9%</td><td align="center"><b>96.4%</b></td><td align="center">44.1%</td><td align="center">0.571</td><td align="center"><sub>132 / 152 / 193 / 5</sub></td></tr>
+    <tr><td align="right"><code>LR + SMOTE</code> <sub>(0.50)</sub></td><td align="center">0.817</td><td align="center">74.3%</td><td align="center">79.6%</td><td align="center">72.2%</td><td align="center">0.637</td><td align="center"><sub>109 / 249 / 96 / 28</sub></td></tr>
+    <tr><td align="right"><code>Entropy DT (CCP)</code> <sub>(0.50)</sub></td><td align="center">0.716</td><td align="center">73.9%</td><td align="center">52.6%</td><td align="center">82.3%</td><td align="center">0.533</td><td align="center"><sub>72 / 284 / 61 / 65</sub></td></tr>
+  </tbody>
+</table>
+
+### نتایج کلیدی درخت تصمیم ۱٬۰۰۰ باره (`CCP`)
+- روش **بدون جایگذاری** (`AUC = 0.7331 ± 0.0805`) پایدارتر و قوی‌تر از **با جایگذاری** (`AUC = 0.6953 ± 0.1347`) بود. *(مقدار `±` برابر `1.96 × std` است.)*
+- مهم‌ترین ویژگی‌ها: سطح ۱ `II_alarm_dom_freq` (`80.3%`)، سطح ۲ `II_alarm_zcr` (`43.5%`) و `corr_II_PLETH_max` (`21.4%`)، سطح ۳ `II_alarm_kurt` (`33.8%`).
+
+### صفحه مستقل و کامل فارسی
+برای مشاهده نسخه کامل و راست‌چین فارسی همراه با همه انیمیشن‌ها و لینک‌های راهنما، روی [docs/README.fa.md](docs/README.fa.md) کلیک کنید.
+
+</div>
+
+</details>
 
 ---
 

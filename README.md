@@ -26,7 +26,7 @@
 <!-- Quick Jump Navigation -->
 <p align="center">
   <a href="#-final-test-results"><b>📊 Results</b></a> •
-  <a href="#-animated-pipeline--architecture"><b>⚙️ Pipeline</b></a> •
+  <a href="#-animated-pipeline--architecture"><b>⚡ Pipeline</b></a> •
   <a href="#-dataset--zero-leakage-split"><b>🫀 Dataset</b></a> •
   <a href="#-1000-iteration-ccp-decision-trees"><b>🌳 CCP Trees</b></a> •
   <a href="#-visual-gallery"><b>📈 Charts</b></a> •
@@ -98,7 +98,7 @@ All five models were evaluated **once** on the untouched official **VTaC v1.1 `t
 
 <img src="assets/readme/animated-divider.svg" alt="" width="100%"/>
 
-## ⚙️ Animated Pipeline & Architecture
+## ⚡ Animated Pipeline & Architecture
 
 <p align="center">
   <img src="assets/readme/pipeline-flow.svg" alt="Animated End-to-End Pipeline Flow" width="100%"/>
@@ -259,7 +259,7 @@ python scripts/run_final_test.py
 
 <img src="assets/readme/animated-divider.svg" alt="" width="100%"/>
 
-## 🗂️ Repository Structure
+## 📁 Repository Structure
 
 ```text
 ecg-vt-alarm-detection/

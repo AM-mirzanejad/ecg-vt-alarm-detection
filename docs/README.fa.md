@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="../README.md"><img src="https://img.shields.io/badge/Language-English-38bdf8?style=for-the-badge&labelColor=0a1120" alt="English README"/></a>
-  <img src="https://img.shields.io/badge/%D8%B2%D8%A8%D8%A7%D9%86-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-10f5a0?style=for-the-badge&labelColor=0a1120" alt="Persian Active"/>
+  <img src="../assets/readme/badge-lang-fa-active.png" alt="زبان فارسی (فعال)" height="28"/>
   <img src="https://img.shields.io/badge/Test_AUC-0.899-10f5a0?style=for-the-badge&labelColor=0a1120" alt="Test AUC 0.899"/>
   <img src="https://img.shields.io/badge/Clinical_Sens-92.0%25-ff4d6d?style=for-the-badge&labelColor=0a1120" alt="Clinical Sensitivity 92.0%"/>
   <img src="https://img.shields.io/badge/Leakage-ZERO-fbbf24?style=for-the-badge&labelColor=0a1120" alt="Zero Data Leakage"/>

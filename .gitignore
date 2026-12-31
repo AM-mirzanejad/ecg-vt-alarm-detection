@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.Python
+build/
+dist/
+.venv/
+venv/
+env/
+.uv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Datasets (do not commit raw or processed waveform data)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/splits/*
+!data/splits/.gitkeep
+*.dat
+*.hea
+*.atr
+*.mat
+*.edf
+*.h5
+*.hdf5
+*.parquet
+*.npy
+*.npz
+*.zip
+*.tar.gz
+
+# Model checkpoints & experiment outputs
+outputs/*
+!outputs/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.onnx
+mlruns/
+wandb/

@@ -3,15 +3,15 @@
 <!-- Animated Live ICU Monitor Hero Banner -->
 <img src="assets/readme/hero-ecg-banner.svg" alt="ECG VT Alarm Detection — Animated ICU Monitor Banner" width="100%"/>
 
-<br/><br/>
+<br/>
 
 <!-- Language Switcher & Verified Status Badges -->
 <p align="center">
-  <img src="https://img.shields.io/badge/Language-English_(Active)-10f5a0?style=for-the-badge&labelColor=0a1120" alt="English Active"/>
-  <a href="docs/README.fa.md"><img src="https://img.shields.io/badge/%D8%B2%D8%A8%D8%A7%D9%86-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C_(%DA%A9%D9%84%DB%8C%DA%A9)-22d3ee?style=for-the-badge&labelColor=0a1120" alt="نسخه فارسی"/></a>
-  <img src="https://img.shields.io/badge/Test_AUC-0.899_(RF%2BSMOTE)-10f5a0?style=for-the-badge&labelColor=0a1120" alt="Test AUC 0.899"/>
-  <img src="https://img.shields.io/badge/Clinical_Sens-92.0%25_(thr%3D0.25)-ff4d6d?style=for-the-badge&labelColor=0a1120" alt="Clinical Sensitivity 92.0%"/>
-  <img src="https://img.shields.io/badge/Data_Leakage-ZERO-fbbf24?style=for-the-badge&labelColor=0a1120" alt="Zero Data Leakage"/>
+  <img src="https://img.shields.io/badge/Language-English-10f5a0?style=for-the-badge&labelColor=0a1120" alt="English Active"/>
+  <a href="docs/README.fa.md"><img src="https://img.shields.io/badge/%D8%B2%D8%A8%D8%A7%D9%86-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-22d3ee?style=for-the-badge&labelColor=0a1120" alt="نسخه فارسی"/></a>
+  <img src="https://img.shields.io/badge/Test_AUC-0.899-10f5a0?style=for-the-badge&labelColor=0a1120" alt="Test AUC 0.899"/>
+  <img src="https://img.shields.io/badge/Clinical_Sens-92.0%25-ff4d6d?style=for-the-badge&labelColor=0a1120" alt="Clinical Sensitivity 92.0%"/>
+  <img src="https://img.shields.io/badge/Leakage-ZERO-fbbf24?style=for-the-badge&labelColor=0a1120" alt="Zero Data Leakage"/>
 </p>
 
 <p align="center">
@@ -21,19 +21,19 @@
   <img src="https://img.shields.io/badge/imbalanced--learn-0.14-10b981?style=flat-square&labelColor=0a1120" alt="imbalanced-learn"/>
   <img src="https://img.shields.io/badge/wfdb-7.2-22d3ee?style=flat-square&labelColor=0a1120" alt="wfdb"/>
   <img src="https://img.shields.io/badge/SciPy-1.18-60a5fa?style=flat-square&logo=scipy&logoColor=white&labelColor=0a1120" alt="SciPy"/>
-  <img src="https://img.shields.io/badge/VTaC_License-CC_BY--SA_4.0-a78bfa?style=flat-square&labelColor=0a1120" alt="Dataset License CC BY-SA 4.0"/>
+  <img src="https://img.shields.io/badge/License-CC_BY--SA_4.0-a78bfa?style=flat-square&labelColor=0a1120" alt="Dataset License CC BY-SA 4.0"/>
 </p>
 
 <!-- Quick Jump Navigation -->
 <p align="center">
-  <a href="#-final-test-results"><b>📊 Results</b></a> •
-  <a href="#-animated-pipeline--architecture"><b>⚡ Pipeline</b></a> •
-  <a href="#-dataset--zero-leakage-split"><b>🫀 Dataset</b></a> •
-  <a href="#-1000-iteration-ccp-decision-trees"><b>🌳 CCP Trees</b></a> •
-  <a href="#-visual-gallery"><b>📈 Charts</b></a> •
-  <a href="#-persian-documentation-hub"><b>📚 Docs</b></a> •
-  <a href="#-quick-start"><b>🚀 Quick Start</b></a> •
-  <a href="#-ai-agent-navigation-guide"><b>🤖 AI Map</b></a> •
+  <a href="#-final-test-results"><b>📊 Results</b></a> &nbsp;·&nbsp;
+  <a href="#-animated-pipeline--architecture"><b>⚡ Pipeline</b></a> &nbsp;·&nbsp;
+  <a href="#-dataset--zero-leakage-split"><b>🫀 Dataset</b></a> &nbsp;·&nbsp;
+  <a href="#-1000-iteration-ccp-decision-trees"><b>🌳 CCP Trees</b></a> &nbsp;·&nbsp;
+  <a href="#-visual-gallery"><b>📈 Charts</b></a> &nbsp;·&nbsp;
+  <a href="#-persian-documentation-hub"><b>📚 Docs</b></a> &nbsp;·&nbsp;
+  <a href="#-quick-start"><b>🚀 Quick Start</b></a> &nbsp;·&nbsp;
+  <a href="#-ai-agent-navigation-guide"><b>🤖 AI Map</b></a> &nbsp;·&nbsp;
   <a href="#-نسخه-فارسی"><b>🇮🇷 فارسی</b></a>
 </p>
 
@@ -53,16 +53,16 @@ All five models were evaluated **once** on the untouched official **VTaC v1.1 `t
 
 ### Default Operating Threshold (`0.50`)
 
-<table>
+<table width="100%">
   <thead>
     <tr>
-      <th align="left">Model</th>
-      <th align="center">AUC</th>
-      <th align="center">Accuracy</th>
-      <th align="center">Sensitivity</th>
-      <th align="center">Specificity</th>
-      <th align="center">F1 / Prec</th>
-      <th align="center">2×2 Counts</th>
+      <th align="left" width="22%">Model</th>
+      <th align="center" width="10%">AUC</th>
+      <th align="center" width="13%">Accuracy</th>
+      <th align="center" width="13%">Sensitivity</th>
+      <th align="center" width="13%">Specificity</th>
+      <th align="center" width="12%">F1 / Prec</th>
+      <th align="center" width="17%">2×2 Counts</th>
     </tr>
   </thead>
   <tbody>
@@ -116,16 +116,16 @@ All five models were evaluated **once** on the untouched official **VTaC v1.1 `t
 
 ### Clinical Safety Mode (`val`-Selected Thresholds, target `Sens ≥ 0.90` on `val`)
 
-<table>
+<table width="100%">
   <thead>
     <tr>
-      <th align="left">Model (<code>val</code> thr)</th>
-      <th align="center">AUC</th>
-      <th align="center">Accuracy</th>
-      <th align="center">Sensitivity</th>
-      <th align="center">Specificity</th>
-      <th align="center">F1 / Prec</th>
-      <th align="center">2×2 Counts</th>
+      <th align="left" width="22%">Model (<code>val</code> thr)</th>
+      <th align="center" width="10%">AUC</th>
+      <th align="center" width="13%">Accuracy</th>
+      <th align="center" width="13%">Sensitivity</th>
+      <th align="center" width="13%">Specificity</th>
+      <th align="center" width="12%">F1 / Prec</th>
+      <th align="center" width="17%">2×2 Counts</th>
     </tr>
   </thead>
   <tbody>
@@ -178,20 +178,22 @@ All five models were evaluated **once** on the untouched official **VTaC v1.1 `t
 </table>
 
 <details>
-<summary><b>🔎 Expand: Validation Split Results (`val`, `n = 495`) & Real `test` Event Case Studies</b></summary>
+<summary><b>🔎 Expand: Validation Split Results (<code>val</code>, <code>n = 495</code>) &amp; Real <code>test</code> Event Case Studies</b></summary>
+
+<br/>
 
 #### Validation Set (`val`: `495` events, `141` True VT, `354` False VT)
 
-<table>
+<table width="100%">
   <thead>
     <tr>
-      <th align="left">Model (Mode)</th>
-      <th align="center">Thr</th>
-      <th align="center">AUC</th>
-      <th align="center">Accuracy</th>
-      <th align="center">Sensitivity</th>
-      <th align="center">Specificity</th>
-      <th align="center">F1</th>
+      <th align="left" width="24%">Model (Mode)</th>
+      <th align="center" width="10%">Thr</th>
+      <th align="center" width="10%">AUC</th>
+      <th align="center" width="14%">Accuracy</th>
+      <th align="center" width="15%">Sensitivity</th>
+      <th align="center" width="15%">Specificity</th>
+      <th align="center" width="12%">F1</th>
     </tr>
   </thead>
   <tbody>
@@ -208,15 +210,15 @@ All five models were evaluated **once** on the untouched official **VTaC v1.1 `t
 
 #### Three Concrete Official `test` Predictions (from [FINAL_TEST_COMPARISON_FA.md](docs/FINAL_TEST_COMPARISON_FA.md))
 
-<table>
+<table width="100%">
   <thead>
     <tr>
-      <th align="left">Event</th>
-      <th align="center">Label</th>
-      <th align="center">LR / RF</th>
-      <th align="center">LR+SM / RF+SM</th>
-      <th align="center">DT (CCP)</th>
-      <th align="left">Takeaway</th>
+      <th align="left" width="16%">Event</th>
+      <th align="center" width="13%">Label</th>
+      <th align="center" width="16%">LR / RF</th>
+      <th align="center" width="17%">LR+SM / RF+SM</th>
+      <th align="center" width="11%">DT (CCP)</th>
+      <th align="left" width="27%">Takeaway</th>
     </tr>
   </thead>
   <tbody>
@@ -249,6 +251,7 @@ All five models were evaluated **once** on the untouched official **VTaC v1.1 `t
 
 </details>
 
+<br/>
 <img src="assets/readme/animated-divider.svg" alt="" width="100%"/>
 
 ## ⚡ Animated Pipeline & Architecture
@@ -295,12 +298,12 @@ flowchart LR
 
 On `train + val` (`4,555` events, `2,034` patients; `test` remained locked), `scripts/run_ccp_trees.py` ran **1,000 patient-level repetitions** comparing **without-replacement (holdout)** vs. **with-replacement (bootstrap)** sampling with `DecisionTreeClassifier(criterion="entropy", min_samples_leaf=1)` and inner-validation `CCP` pruning (`ccp_alpha`).
 
-<table>
+<table width="100%">
   <thead>
     <tr>
-      <th align="left">Metric</th>
-      <th align="center"><code>without_replacement</code><br/><sub>mean ± 1.96×std</sub></th>
-      <th align="center"><code>with_replacement</code><br/><sub>mean ± 1.96×std</sub></th>
+      <th align="left" width="34%">Metric</th>
+      <th align="center" width="33%"><code>without_replacement</code><br/><sub>mean ± 1.96×std</sub></th>
+      <th align="center" width="33%"><code>with_replacement</code><br/><sub>mean ± 1.96×std</sub></th>
     </tr>
   </thead>
   <tbody>
@@ -322,51 +325,83 @@ On `train + val` (`4,555` events, `2,034` patients; `test` remained locked), `sc
 ## 📈 Visual Gallery
 
 <details open>
-<summary><b>🏆 Official Test Set: ROC Curves & 5-Model Comparison (`n = 482`)</b></summary>
-<p align="center">
-  <img src="assets/readme/charts/roc_comparison_test.png" width="49%" alt="ROC Curves on Locked Official Test Set"/>
-  <img src="assets/readme/charts/model_comparison_bars.png" width="49%" alt="Grouped Bar Comparison on Official Test Set"/>
-</p>
+<summary><b>🏆 Official Test Set: ROC Curves &amp; 5-Model Comparison (<code>n = 482</code>)</b></summary>
+<br/>
+<table width="100%">
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/readme/charts/roc_comparison_test.png" width="100%" alt="ROC Curves on Locked Official Test Set"/><br/>
+      <sub><b>ROC Curves</b> — locked official <code>test</code> split (<code>n = 482</code>)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/readme/charts/model_comparison_bars.png" width="100%" alt="Grouped Bar Comparison on Official Test Set"/><br/>
+      <sub><b>5-Model Metric Comparison</b> — default vs. clinical safety</sub>
+    </td>
+  </tr>
+</table>
 </details>
 
 <details>
-<summary><b>🧩 Confusion Matrices: Default (`0.50`) vs. Clinical Safety (`val`-Selected)</b></summary>
-<p align="center"><b>Default Threshold (`0.50`)</b></p>
+<summary><b>🧩 Confusion Matrices: Default (<code>0.50</code>) vs. Clinical Safety (<code>val</code>-Selected)</b></summary>
+<br/>
+<p align="center"><b>Default Threshold (<code>0.50</code>)</b></p>
 <p align="center"><img src="assets/readme/charts/confusion_matrices_default.png" width="100%" alt="Official Test Confusion Matrices Default"/></p>
-<p align="center"><b>High-Sensitivity Thresholds (tuned strictly on `val`)</b></p>
+<p align="center"><b>High-Sensitivity Thresholds (tuned strictly on <code>val</code>)</b></p>
 <p align="center"><img src="assets/readme/charts/confusion_matrices_high_sens.png" width="100%" alt="Official Test Confusion Matrices High Sensitivity"/></p>
 </details>
 
 <details>
-<summary><b>🌳 1,000-Iteration CCP Trees: Confidence Intervals & Level 1–3 Histograms</b></summary>
-<p align="center"><img src="assets/readme/charts/sampling_comparison_ci.png" width="88%" alt="Sampling Comparison CI"/></p>
-<p align="center">
-  <img src="assets/readme/charts/hist_level1_without_replacement.png" width="32%" alt="Level 1 Root Features"/>
-  <img src="assets/readme/charts/hist_level2_without_replacement.png" width="32%" alt="Level 2 Sub-root Features"/>
-  <img src="assets/readme/charts/hist_level3_without_replacement.png" width="32%" alt="Level 3 Deep Features"/>
-</p>
+<summary><b>🌳 1,000-Iteration CCP Trees: Confidence Intervals &amp; Level 1–3 Histograms</b></summary>
+<br/>
+<p align="center"><img src="assets/readme/charts/sampling_comparison_ci.png" width="92%" alt="Sampling Comparison CI"/></p>
+<table width="100%">
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/readme/charts/hist_level1_without_replacement.png" width="100%" alt="Level 1 Root Features"/><br/>
+      <sub><b>Level 1</b> — Root splits</sub>
+    </td>
+    <td align="center" width="34%">
+      <img src="assets/readme/charts/hist_level2_without_replacement.png" width="100%" alt="Level 2 Sub-root Features"/><br/>
+      <sub><b>Level 2</b> — Sub-root splits</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/readme/charts/hist_level3_without_replacement.png" width="100%" alt="Level 3 Deep Features"/><br/>
+      <sub><b>Level 3</b> — Deep splits</sub>
+    </td>
+  </tr>
+</table>
 </details>
 
 <details>
-<summary><b>⚖️ Validation Trade-offs: RF Threshold Sweep & SMOTE Effect (`val`, `n = 495`)</b></summary>
-<p align="center">
-  <img src="assets/readme/charts/threshold_tradeoffs_RF.png" width="49%" alt="RF Threshold Tradeoffs"/>
-  <img src="assets/readme/charts/smote_comparison.png" width="49%" alt="SMOTE Comparison on Validation"/>
-</p>
+<summary><b>⚖️ Validation Trade-offs: RF Threshold Sweep &amp; SMOTE Effect (<code>val</code>, <code>n = 495</code>)</b></summary>
+<br/>
+<table width="100%">
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/readme/charts/threshold_tradeoffs_RF.png" width="100%" alt="RF Threshold Tradeoffs"/><br/>
+      <sub><b>RF Threshold Sweep</b> — sensitivity vs. specificity on <code>val</code></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/readme/charts/smote_comparison.png" width="100%" alt="SMOTE Comparison on Validation"/><br/>
+      <sub><b>SMOTE Effect</b> — class-balance impact on <code>val</code></sub>
+    </td>
+  </tr>
+</table>
 </details>
 
+<br/>
 <img src="assets/readme/animated-divider.svg" alt="" width="100%"/>
 
 ## 📚 Persian Documentation Hub
 
 All steps are documented from zero to hero in plain, beginner-friendly Persian with verified numbers and real dataset examples (see also the standalone RTL page [docs/README.fa.md](docs/README.fa.md)):
 
-<table>
+<table width="100%">
   <thead>
     <tr>
-      <th align="left">Step</th>
-      <th align="left">Persian Guide</th>
-      <th align="left">What It Covers</th>
+      <th align="left" width="20%">Step</th>
+      <th align="left" width="33%">Persian Guide</th>
+      <th align="left" width="47%">What It Covers</th>
     </tr>
   </thead>
   <tbody>
@@ -380,14 +415,14 @@ All steps are documented from zero to hero in plain, beginner-friendly Persian w
 </table>
 
 <details>
-<summary><b>📄 Reference Papers & Persian Translations (4 Open-Access Papers)</b></summary>
-
-<table>
+<summary><b>📄 Reference Papers &amp; Persian Translations (4 Open-Access Papers)</b></summary>
+<br/>
+<table width="100%">
   <thead>
     <tr>
-      <th align="center">#</th>
-      <th align="left">Original PDF</th>
-      <th align="left">Persian Guide</th>
+      <th align="center" width="6%">#</th>
+      <th align="left" width="47%">Original PDF</th>
+      <th align="left" width="47%">Persian Guide</th>
     </tr>
   </thead>
   <tbody>
@@ -397,9 +432,9 @@ All steps are documented from zero to hero in plain, beginner-friendly Persian w
     <tr><td align="center">4</td><td align="left"><a href="docs/papers/04_Wu_2026_SL_S4Wave_TMLR.pdf">04_Wu_2026_SL_S4Wave_TMLR.pdf</a></td><td align="left"><a href="docs/papers_fa/04_Wu_2026_SL_S4Wave_TMLR_FA.md">04_Wu_2026_SL_S4Wave_TMLR_FA.md</a></td></tr>
   </tbody>
 </table>
-
 </details>
 
+<br/>
 <img src="assets/readme/animated-divider.svg" alt="" width="100%"/>
 
 ## 🚀 Quick Start
@@ -468,6 +503,8 @@ ecg-vt-alarm-detection/
 └── README.md
 ```
 
+---
+
 ## 🤖 AI-Agent Navigation Guide
 
 - **Core evaluation & plotting abstractions:** [src/evaluation.py](src/evaluation.py) (explicit `ConfusionElements` + manual `Accuracy`/`Sensitivity`/`Specificity`/`Precision`/`F1`/`FPR`, `sweep_thresholds`, `select_high_sensitivity_threshold`, `compute_roc_summary`) and [src/plotting.py](src/plotting.py).
@@ -475,6 +512,8 @@ ecg-vt-alarm-detection/
 - **Leakage invariants to preserve:** Never read waveform data past `t = 300 s`; never share `record` (patient ID) across `train`/`val`/`test`; fit `SimpleImputer`, `StandardScaler`, and `SMOTE` strictly on `train`; tune thresholds and `ccp_alpha` strictly on `val` before touching `test`.
 - **Privacy & Git hygiene:** Raw/processed data (`data/raw/*`, `data/processed/*`), experiment artifacts (`outputs/*`), archives (`*.zip`), and private recordings (`*.m4a`, `*.mp3`, `*.wav`, `private/`) are excluded by `.gitignore`. Never stage them.
 - **Fast smoke check:** Run `python scripts/extract_features.py --limit 10` (requires `data/raw/`) or verify `src/evaluation.py` formulas against `outputs/final_test/test_summary.csv` when modifying metrics.
+
+---
 
 ## 📌 Project Status
 
@@ -490,50 +529,101 @@ ecg-vt-alarm-detection/
 ## 🇮🇷 نسخه فارسی
 
 <details>
-<summary><b>برای نمایش خلاصه فارسی کامل و راست‌چین اینجا کلیک کنید (Persian Version — Click to Expand)</b></summary>
+<summary dir="rtl"><b>برای نمایش خلاصه فارسی کامل و راست‌چین اینجا کلیک کنید</b> &nbsp;<sub>(Persian Version — Click to Expand)</sub></summary>
+
+<br/>
 
 <div dir="rtl">
 
-### هدف پروژه به زبان ساده
-حدود **۷۱.۴٪** (`3,596` از `5,037`) از آلارم‌های تاکی‌کاردی بطنی (`VT`) در بخش `ICU` **کاذب** هستند. این پروژه با بررسی سیگنال‌های **فقط قبل از ثانیه `300`** (`II`، `V`، `PLETH`، `ABP`) روی دیتاست رسمی **`VTaC v1.1`**، آلارم واقعی (`1`) را از کاذب (`0`) تشخیص می‌دهد — بدون هیچ بیمار مشترک بین `train` (`4,060`)، `val` (`495`) و `test` (`482`).
+<h3 dir="rtl">هدف پروژه به زبان ساده</h3>
+<p dir="rtl">حدود <b>۷۱.۴٪</b> (۳٬۵۹۶ از ۵٬۰۳۷) از آلارم‌های «تاکی‌کاردی بطنی» (<span dir="ltr"><code>VT</code></span>) در بخش <span dir="ltr"><code>ICU</code></span> <b>کاذب</b> هستند. این پروژه با بررسی سیگنال‌های <b>فقط قبل از ثانیه ۳۰۰</b> (<span dir="ltr"><code>II</code></span>، <span dir="ltr"><code>V</code></span>، <span dir="ltr"><code>PLETH</code></span> و <span dir="ltr"><code>ABP</code></span>) روی دیتاست رسمی <span dir="ltr"><code>VTaC v1.1</code></span>، آلارم واقعی (<span dir="ltr"><code>1</code></span>) را از کاذب (<span dir="ltr"><code>0</code></span>) تشخیص می‌دهد، بدون هیچ بیمار مشترک بین <span dir="ltr"><code>train</code></span> (۴٬۰۶۰)، <span dir="ltr"><code>val</code></span> (۴۹۵) و <span dir="ltr"><code>test</code></span> (۴۸۲).</p>
 
-### خلاصه نتایج نهایی روی داده رسمی `test` (`n = 482`: `137` واقعی، `345` کاذب)
+<h3 dir="rtl">خلاصه نتایج نهایی روی داده رسمی <span dir="ltr"><code>test</code></span> (<span dir="ltr"><code>n = 482</code></span>: ۱۳۷ واقعی، ۳۴۵ کاذب)</h3>
 
-<table>
+<table dir="rtl" width="100%">
   <thead>
     <tr>
-      <th align="right">مدل (آستانه)</th>
-      <th align="center">AUC</th>
-      <th align="center">دقت کل</th>
-      <th align="center">حساسیت</th>
-      <th align="center">ویژگی</th>
-      <th align="center">F1</th>
-      <th align="center">TP / TN / FP / FN</th>
+      <th align="right" width="23%">مدل (حالت)</th>
+      <th align="center" width="10%">AUC</th>
+      <th align="center" width="13%">دقت کل</th>
+      <th align="center" width="13%">حساسیت</th>
+      <th align="center" width="13%">ویژگی</th>
+      <th align="center" width="11%">F1</th>
+      <th align="center" width="17%">ماتریس ۲×۲</th>
     </tr>
   </thead>
   <tbody>
-    <tr><td align="right"><b>RF + SMOTE ★</b> <sub>(0.50)</sub></td><td align="center"><b>0.899</b></td><td align="center"><b>84.9%</b></td><td align="center">68.6%</td><td align="center">91.3%</td><td align="center"><b>0.720</b></td><td align="center"><sub>94 / 315 / 30 / 43</sub></td></tr>
-    <tr><td align="right"><b>RF ایمنی بالینی ★</b> <sub>(0.25)</sub></td><td align="center">0.892</td><td align="center">72.6%</td><td align="center"><b>92.0%</b></td><td align="center">64.9%</td><td align="center">0.656</td><td align="center"><sub>126 / 224 / 121 / 11</sub></td></tr>
-    <tr><td align="right"><code>RF</code> <sub>(0.50)</sub></td><td align="center">0.892</td><td align="center">82.4%</td><td align="center">48.9%</td><td align="center"><b>95.7%</b></td><td align="center">0.612</td><td align="center"><sub>67 / 330 / 15 / 70</sub></td></tr>
-    <tr><td align="right"><code>LR</code> <sub>(0.15)</sub></td><td align="center">0.825</td><td align="center">58.9%</td><td align="center"><b>96.4%</b></td><td align="center">44.1%</td><td align="center">0.571</td><td align="center"><sub>132 / 152 / 193 / 5</sub></td></tr>
-    <tr><td align="right"><code>LR + SMOTE</code> <sub>(0.50)</sub></td><td align="center">0.817</td><td align="center">74.3%</td><td align="center">79.6%</td><td align="center">72.2%</td><td align="center">0.637</td><td align="center"><sub>109 / 249 / 96 / 28</sub></td></tr>
-    <tr><td align="right"><code>Entropy DT (CCP)</code> <sub>(0.50)</sub></td><td align="center">0.716</td><td align="center">73.9%</td><td align="center">52.6%</td><td align="center">82.3%</td><td align="center">0.533</td><td align="center"><sub>72 / 284 / 61 / 65</sub></td></tr>
+    <tr>
+      <td align="right"><span dir="ltr"><b>RF + SMOTE ★</b></span><br/><sub>پیش‌فرض · <span dir="ltr">0.50</span></sub></td>
+      <td align="center"><span dir="ltr"><b>0.899</b></span></td>
+      <td align="center"><span dir="ltr"><b>84.9%</b></span><br/><sub><span dir="ltr">409/482</span></sub></td>
+      <td align="center"><span dir="ltr">68.6%</span><br/><sub><span dir="ltr">94/137</span></sub></td>
+      <td align="center"><span dir="ltr">91.3%</span><br/><sub><span dir="ltr">315/345</span></sub></td>
+      <td align="center"><span dir="ltr"><b>0.720</b></span><br/><sub><span dir="ltr">P: 75.8%</span></sub></td>
+      <td align="center"><sub><span dir="ltr">TP 94 · TN 315<br/>FP 30 · FN 43</span></sub></td>
+    </tr>
+    <tr>
+      <td align="right"><span dir="ltr"><b>RF ★</b></span><br/><sub>ایمنی · <span dir="ltr">0.25</span></sub></td>
+      <td align="center"><span dir="ltr">0.892</span></td>
+      <td align="center"><span dir="ltr">72.6%</span><br/><sub><span dir="ltr">350/482</span></sub></td>
+      <td align="center"><span dir="ltr"><b>92.0%</b></span><br/><sub><span dir="ltr">126/137</span></sub></td>
+      <td align="center"><span dir="ltr">64.9%</span><br/><sub><span dir="ltr">224/345</span></sub></td>
+      <td align="center"><span dir="ltr">0.656</span><br/><sub><span dir="ltr">P: 51.0%</span></sub></td>
+      <td align="center"><sub><span dir="ltr">TP 126 · TN 224<br/>FP 121 · FN 11</span></sub></td>
+    </tr>
+    <tr>
+      <td align="right"><span dir="ltr"><code>RF</code></span><br/><sub>پیش‌فرض · <span dir="ltr">0.50</span></sub></td>
+      <td align="center"><span dir="ltr">0.892</span></td>
+      <td align="center"><span dir="ltr">82.4%</span><br/><sub><span dir="ltr">397/482</span></sub></td>
+      <td align="center"><span dir="ltr">48.9%</span><br/><sub><span dir="ltr">67/137</span></sub></td>
+      <td align="center"><span dir="ltr"><b>95.7%</b></span><br/><sub><span dir="ltr">330/345</span></sub></td>
+      <td align="center"><span dir="ltr">0.612</span><br/><sub><span dir="ltr">P: 81.7%</span></sub></td>
+      <td align="center"><sub><span dir="ltr">TP 67 · TN 330<br/>FP 15 · FN 70</span></sub></td>
+    </tr>
+    <tr>
+      <td align="right"><span dir="ltr"><code>LR</code></span><br/><sub>ایمنی · <span dir="ltr">0.15</span></sub></td>
+      <td align="center"><span dir="ltr">0.825</span></td>
+      <td align="center"><span dir="ltr">58.9%</span><br/><sub><span dir="ltr">284/482</span></sub></td>
+      <td align="center"><span dir="ltr"><b>96.4%</b></span><br/><sub><span dir="ltr">132/137</span></sub></td>
+      <td align="center"><span dir="ltr">44.1%</span><br/><sub><span dir="ltr">152/345</span></sub></td>
+      <td align="center"><span dir="ltr">0.571</span><br/><sub><span dir="ltr">P: 40.6%</span></sub></td>
+      <td align="center"><sub><span dir="ltr">TP 132 · TN 152<br/>FP 193 · FN 5</span></sub></td>
+    </tr>
+    <tr>
+      <td align="right"><span dir="ltr"><code>LR + SMOTE</code></span><br/><sub>پیش‌فرض · <span dir="ltr">0.50</span></sub></td>
+      <td align="center"><span dir="ltr">0.817</span></td>
+      <td align="center"><span dir="ltr">74.3%</span><br/><sub><span dir="ltr">358/482</span></sub></td>
+      <td align="center"><span dir="ltr">79.6%</span><br/><sub><span dir="ltr">109/137</span></sub></td>
+      <td align="center"><span dir="ltr">72.2%</span><br/><sub><span dir="ltr">249/345</span></sub></td>
+      <td align="center"><span dir="ltr">0.637</span><br/><sub><span dir="ltr">P: 53.2%</span></sub></td>
+      <td align="center"><sub><span dir="ltr">TP 109 · TN 249<br/>FP 96 · FN 28</span></sub></td>
+    </tr>
+    <tr>
+      <td align="right"><span dir="ltr"><code>Entropy DT (CCP)</code></span><br/><sub>پیش‌فرض · <span dir="ltr">0.50</span></sub></td>
+      <td align="center"><span dir="ltr">0.716</span></td>
+      <td align="center"><span dir="ltr">73.9%</span><br/><sub><span dir="ltr">356/482</span></sub></td>
+      <td align="center"><span dir="ltr">52.6%</span><br/><sub><span dir="ltr">72/137</span></sub></td>
+      <td align="center"><span dir="ltr">82.3%</span><br/><sub><span dir="ltr">284/345</span></sub></td>
+      <td align="center"><span dir="ltr">0.533</span><br/><sub><span dir="ltr">P: 54.1%</span></sub></td>
+      <td align="center"><sub><span dir="ltr">TP 72 · TN 284<br/>FP 61 · FN 65</span></sub></td>
+    </tr>
   </tbody>
 </table>
 
-### نتایج کلیدی درخت تصمیم ۱٬۰۰۰ باره (`CCP`)
-- روش **بدون جایگذاری** (`AUC = 0.7331 ± 0.0805`) پایدارتر و قوی‌تر از **با جایگذاری** (`AUC = 0.6953 ± 0.1347`) بود. *(مقدار `±` برابر `1.96 × std` است.)*
-- مهم‌ترین ویژگی‌ها: سطح ۱ `II_alarm_dom_freq` (`80.3%`)، سطح ۲ `II_alarm_zcr` (`43.5%`) و `corr_II_PLETH_max` (`21.4%`)، سطح ۳ `II_alarm_kurt` (`33.8%`).
+<h3 dir="rtl">نتایج کلیدی درخت تصمیم ۱٬۰۰۰ باره (<span dir="ltr"><code>CCP</code></span>)</h3>
+<ul dir="rtl">
+  <li>روش <b>بدون جایگذاری</b> (<span dir="ltr"><code>AUC = 0.7331 ± 0.0805</code></span>) پایدارتر و قوی‌تر از روش <b>با جایگذاری</b> (<span dir="ltr"><code>AUC = 0.6953 ± 0.1347</code></span>) بود. <i>(مقدار <span dir="ltr"><code>±</code></span> برابر <span dir="ltr"><code>1.96 × std</code></span> است.)</i></li>
+  <li>مهم‌ترین ویژگی‌ها: سطح ۱ <span dir="ltr"><code>II_alarm_dom_freq</code></span> (۸۰.۳٪)، سطح ۲ <span dir="ltr"><code>II_alarm_zcr</code></span> (۴۳.۵٪) و <span dir="ltr"><code>corr_II_PLETH_max</code></span> (۲۱.۴٪)، و سطح ۳ <span dir="ltr"><code>II_alarm_kurt</code></span> (۳۳.۸٪).</li>
+</ul>
 
-### صفحه مستقل و کامل فارسی
-برای مشاهده نسخه کامل و راست‌چین فارسی همراه با همه انیمیشن‌ها و لینک‌های راهنما، روی [docs/README.fa.md](docs/README.fa.md) کلیک کنید.
+<h3 dir="rtl">صفحه مستقل و کامل فارسی</h3>
+<p dir="rtl">برای مشاهده نسخه کامل و راست‌چین فارسی همراه با همه انیمیشن‌ها، نمودارها و لینک‌های راهنما، روی <a href="docs/README.fa.md"><span dir="ltr"><code>docs/README.fa.md</code></span></a> کلیک کنید.</p>
 
 </div>
 
 </details>
 
----
-
+<br/>
 <p align="center">
   <img src="assets/readme/footer-wave.svg" alt="Animated ECG Footer Wave" width="100%"/>
 </p>

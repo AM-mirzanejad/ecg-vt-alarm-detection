@@ -55,7 +55,7 @@
   
     <g>
       <text x="530" y="106" fill="#f1f5f9" font-size="12.5" font-weight="700" class="sans">RF + SMOTE</text>
-      <text x="690" y="106" fill="#10f5a0" font-size="9" font-weight="800" class="mono">★ WINNER</text>
+      <text x="632" y="106" fill="#10f5a0" font-size="9" font-weight="800" class="mono">★ WINNER</text>
       <text x="1152" y="106" text-anchor="end" fill="#cbd5e1" font-size="10.5" class="mono">AUC 0.899  |  F1 0.720  |  Sens 68.6%</text>
       <rect x="530" y="114" width="390" height="9" rx="4.5" fill="#172235"/>
       <rect x="530" y="114" width="0" height="9" rx="4.5" fill="#10f5a0">
@@ -82,7 +82,7 @@
     <g>
       <text x="530" y="210" fill="#f1f5f9" font-size="12.5" font-weight="700" class="sans">LR</text>
       
-      <text x="1152" y="210" text-anchor="end" fill="#cbd5e1" font-size="10.5" class="mono">AUC 0.826  |  F1 0.520  |  Sens 43.1%</text>
+      <text x="1152" y="210" text-anchor="end" fill="#cbd5e1" font-size="10.5" class="mono">AUC 0.825  |  F1 0.520  |  Sens 43.1%</text>
       <rect x="530" y="218" width="390" height="9" rx="4.5" fill="#172235"/>
       <rect x="530" y="218" width="0" height="9" rx="4.5" fill="#60a5fa">
         <animate attributeName="width" from="0" to="321.9" begin="0.24s" dur="1.1s" fill="freeze" calcMode="spline" keySplines="0.2 0.85 0.2 1"/>
@@ -95,7 +95,7 @@
     <g>
       <text x="530" y="262" fill="#f1f5f9" font-size="12.5" font-weight="700" class="sans">LR + SMOTE</text>
       
-      <text x="1152" y="262" text-anchor="end" fill="#cbd5e1" font-size="10.5" class="mono">AUC 0.818  |  F1 0.637  |  Sens 79.6%</text>
+      <text x="1152" y="262" text-anchor="end" fill="#cbd5e1" font-size="10.5" class="mono">AUC 0.817  |  F1 0.637  |  Sens 79.6%</text>
       <rect x="530" y="270" width="390" height="9" rx="4.5" fill="#172235"/>
       <rect x="530" y="270" width="0" height="9" rx="4.5" fill="#a78bfa">
         <animate attributeName="width" from="0" to="318.8" begin="0.36s" dur="1.1s" fill="freeze" calcMode="spline" keySplines="0.2 0.85 0.2 1"/>
@@ -108,7 +108,7 @@
     <g>
       <text x="530" y="314" fill="#f1f5f9" font-size="12.5" font-weight="700" class="sans">Entropy DT (CCP)</text>
       
-      <text x="1152" y="314" text-anchor="end" fill="#cbd5e1" font-size="10.5" class="mono">AUC 0.716  |  F1 0.533  |  Sens 52.5%</text>
+      <text x="1152" y="314" text-anchor="end" fill="#cbd5e1" font-size="10.5" class="mono">AUC 0.716  |  F1 0.533  |  Sens 52.6%</text>
       <rect x="530" y="322" width="390" height="9" rx="4.5" fill="#172235"/>
       <rect x="530" y="322" width="0" height="9" rx="4.5" fill="#fbbf24">
         <animate attributeName="width" from="0" to="279.3" begin="0.48s" dur="1.1s" fill="freeze" calcMode="spline" keySplines="0.2 0.85 0.2 1"/>

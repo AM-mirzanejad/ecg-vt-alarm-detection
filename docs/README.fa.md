@@ -5,12 +5,12 @@
 <br/>
 
 <p align="center">
-  <a href="../README.md"><img src="https://img.shields.io/badge/Language-English-38bdf8?style=for-the-badge&labelColor=0a1120" alt="English README"/></a>
+  <a href="../README.md"><img src="https://img.shields.io/badge/Language-English-155e75?style=for-the-badge&labelColor=1e293b" alt="English README"/></a>
   <img src="../assets/readme/badge-lang-fa-active.png" alt="زبان فارسی (فعال)" height="28"/>
-  <a href="https://am-mirzanejad.github.io/ecg-vt-alarm-detection/"><img src="https://img.shields.io/badge/Live_Lab-Interactive_Demo-22d3ee?style=for-the-badge&labelColor=0a1120" alt="آزمایشگاه تعاملی زنده"/></a>
-  <img src="https://img.shields.io/badge/Test_AUC-0.899-10f5a0?style=for-the-badge&labelColor=0a1120" alt="Test AUC 0.899"/>
-  <img src="https://img.shields.io/badge/Clinical_Sens-92.0%25-ff4d6d?style=for-the-badge&labelColor=0a1120" alt="Clinical Sensitivity 92.0%"/>
-  <img src="https://img.shields.io/badge/Leakage-ZERO-fbbf24?style=for-the-badge&labelColor=0a1120" alt="Zero Data Leakage"/>
+  <a href="https://am-mirzanejad.github.io/ecg-vt-alarm-detection/"><img src="https://img.shields.io/badge/Live_Lab-Interactive_Demo-155e75?style=for-the-badge&labelColor=1e293b" alt="آزمایشگاه تعاملی زنده"/></a>
+  <img src="https://img.shields.io/badge/Test_AUC-0.899-065f46?style=for-the-badge&labelColor=1e293b" alt="Test AUC 0.899"/>
+  <img src="https://img.shields.io/badge/Clinical_Sens-92.0%25-9f1239?style=for-the-badge&labelColor=1e293b" alt="Clinical Sensitivity 92.0%"/>
+  <img src="https://img.shields.io/badge/Leakage-ZERO-92400e?style=for-the-badge&labelColor=1e293b" alt="Zero Data Leakage"/>
 </p>
 
 <!-- RTL Quick Jump Navigation -->

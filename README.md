@@ -7,24 +7,24 @@
 
 <!-- Language Switcher & Verified Status Badges -->
 <p align="center">
-  <img src="https://img.shields.io/badge/Language-English-10f5a0?style=for-the-badge&labelColor=0a1120" alt="English Active"/>
+  <img src="https://img.shields.io/badge/Language-English-065f46?style=for-the-badge&labelColor=1e293b" alt="English Active"/>
   <a href="docs/README.fa.md"><img src="assets/readme/badge-lang-fa.png" alt="نسخه فارسی" height="28"/></a>
-  <a href="https://am-mirzanejad.github.io/ecg-vt-alarm-detection/"><img src="https://img.shields.io/badge/Live_Lab-Interactive_Demo-22d3ee?style=for-the-badge&labelColor=0a1120" alt="Open Live Interactive Workbench"/></a>
-  <img src="https://img.shields.io/badge/Test_AUC-0.899-10f5a0?style=for-the-badge&labelColor=0a1120" alt="Test AUC 0.899"/>
-  <img src="https://img.shields.io/badge/Clinical_Sens-92.0%25-ff4d6d?style=for-the-badge&labelColor=0a1120" alt="Clinical Sensitivity 92.0%"/>
-  <img src="https://img.shields.io/badge/Leakage-ZERO-fbbf24?style=for-the-badge&labelColor=0a1120" alt="Zero Data Leakage"/>
+  <a href="https://am-mirzanejad.github.io/ecg-vt-alarm-detection/"><img src="https://img.shields.io/badge/Live_Lab-Interactive_Demo-155e75?style=for-the-badge&labelColor=1e293b" alt="Open Live Interactive Workbench"/></a>
+  <img src="https://img.shields.io/badge/Test_AUC-0.899-065f46?style=for-the-badge&labelColor=1e293b" alt="Test AUC 0.899"/>
+  <img src="https://img.shields.io/badge/Clinical_Sens-92.0%25-9f1239?style=for-the-badge&labelColor=1e293b" alt="Clinical Sensitivity 92.0%"/>
+  <img src="https://img.shields.io/badge/Leakage-ZERO-92400e?style=for-the-badge&labelColor=1e293b" alt="Zero Data Leakage"/>
 </p>
 
 <p align="center">
-  <a href="https://physionet.org/content/vtac/1.1/"><img src="https://img.shields.io/badge/Dataset-PhysioNet_VTaC_v1.1-22d3ee?style=flat-square&labelColor=0a1120" alt="Dataset VTaC v1.1"/></a>
-  <img src="https://img.shields.io/badge/Python-3.14-3776ab?style=flat-square&logo=python&logoColor=white&labelColor=0a1120" alt="Python"/>
-  <img src="https://img.shields.io/badge/scikit--learn-1.10-f7931e?style=flat-square&logo=scikitlearn&logoColor=white&labelColor=0a1120" alt="scikit-learn"/>
-  <img src="https://img.shields.io/badge/imbalanced--learn-0.14-10b981?style=flat-square&labelColor=0a1120" alt="imbalanced-learn"/>
-  <img src="https://img.shields.io/badge/wfdb-7.2-22d3ee?style=flat-square&labelColor=0a1120" alt="wfdb"/>
-  <img src="https://img.shields.io/badge/SciPy-1.18-60a5fa?style=flat-square&logo=scipy&logoColor=white&labelColor=0a1120" alt="SciPy"/>
+  <a href="https://physionet.org/content/vtac/1.1/"><img src="https://img.shields.io/badge/Dataset-PhysioNet_VTaC_v1.1-155e75?style=flat-square&labelColor=1e293b" alt="Dataset VTaC v1.1"/></a>
+  <img src="https://img.shields.io/badge/Python-3.14-1e40af?style=flat-square&logo=python&logoColor=white&labelColor=1e293b" alt="Python"/>
+  <img src="https://img.shields.io/badge/scikit--learn-1.10-92400e?style=flat-square&logo=scikitlearn&logoColor=white&labelColor=1e293b" alt="scikit-learn"/>
+  <img src="https://img.shields.io/badge/imbalanced--learn-0.14-166534?style=flat-square&labelColor=1e293b" alt="imbalanced-learn"/>
+  <img src="https://img.shields.io/badge/wfdb-7.2-155e75?style=flat-square&labelColor=1e293b" alt="wfdb"/>
+  <img src="https://img.shields.io/badge/SciPy-1.18-1e40af?style=flat-square&logo=scipy&logoColor=white&labelColor=1e293b" alt="SciPy"/>
   <a href="https://github.com/AM-mirzanejad/ecg-vt-alarm-detection/actions/workflows/ci.yml"><img src="https://github.com/AM-mirzanejad/ecg-vt-alarm-detection/actions/workflows/ci.yml/badge.svg" alt="CI Status"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/Code_License-MIT-a78bfa?style=flat-square&labelColor=0a1120" alt="MIT Code License"/></a>
-  <img src="https://img.shields.io/badge/VTaC_Data-CC_BY--SA_4.0-64748b?style=flat-square&labelColor=0a1120" alt="Dataset License CC BY-SA 4.0"/>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Code_License-MIT-5b21b6?style=flat-square&labelColor=1e293b" alt="MIT Code License"/></a>
+  <img src="https://img.shields.io/badge/VTaC_Data-CC_BY--SA_4.0-334155?style=flat-square&labelColor=1e293b" alt="Dataset License CC BY-SA 4.0"/>
 </p>
 
 <!-- Quick Jump Navigation -->

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 100" width="1200" height="100" role="img" aria-label="Animated Footer Wave">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#060a15"/>
+      <stop offset="50%" stop-color="#0c172e"/>
+      <stop offset="100%" stop-color="#060a15"/>
+    </linearGradient>
+    <linearGradient id="fw1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10f5a0" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#10f5a0" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="fw2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#ff4d6d" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#10f5a0" stop-opacity="0.1"/>
+    </linearGradient>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect width="1200" height="100" rx="14" fill="url(#fbg)" stroke="#1e293b" stroke-width="1"/>
+  <polyline points="0,50.0 15,54.2 30,58.2 45,61.7 60,64.6 75,66.6 90,67.8 105,67.9 120,67.1 135,65.3 150,62.7 165,59.4 180,55.6 195,51.4 210,47.2 225,43.1 240,39.4 255,36.3 270,34.0 285,32.5 300,32.0 315,32.5 330,34.0 345,36.3 360,39.4 375,43.1 390,47.2 405,51.4 420,55.6 435,59.4 450,62.7 465,65.3 480,67.1 495,67.9 510,67.8 525,66.6 540,64.6 555,61.7 570,58.2 585,54.2 600,50.0 615,45.8 630,41.8 645,38.3 660,35.4 675,33.4 690,32.2 705,32.1 720,32.9 735,34.7 750,37.3 765,40.6 780,44.4 795,48.6 810,52.8 825,56.9 840,60.6 855,63.7 870,66.0 885,67.5 900,68.0 915,67.5 930,66.0 945,63.7 960,60.6 975,56.9 990,52.8 1005,48.6 1020,44.4 1035,40.6 1050,37.3 1065,34.7 1080,32.9 1095,32.1 1110,32.2 1125,33.4 1140,35.4 1155,38.3 1170,41.8 1185,45.8 1200,50.0" fill="none" stroke="url(#fw1)" stroke-width="2" stroke-dasharray="180 120">
+    <animate attributeName="stroke-dashoffset" values="0;-300" dur="5.5s" repeatCount="indefinite"/>
+  </polyline>
+  <polyline points="0,67.0 15,66.8 30,66.4 45,65.6 60,64.5 75,63.2 90,61.6 105,59.9 120,58.0 135,56.0 150,54.0 165,52.0 180,50.0 195,48.1 210,46.4 225,44.8 240,43.5 255,42.4 270,41.6 285,41.2 300,41.0 315,41.2 330,41.6 345,42.4 360,43.5 375,44.8 390,46.4 405,48.1 420,50.0 435,52.0 450,54.0 465,56.0 480,58.0 495,59.9 510,61.6 525,63.2 540,64.5 555,65.6 570,66.4 585,66.8 600,67.0 615,66.8 630,66.4 645,65.6 660,64.5 675,63.2 690,61.6 705,59.9 720,58.0 735,56.0 750,54.0 765,52.0 780,50.0 795,48.1 810,46.4 825,44.8 840,43.5 855,42.4 870,41.6 885,41.2 900,41.0 915,41.2 930,41.6 945,42.4 960,43.5 975,44.8 990,46.4 1005,48.1 1020,50.0 1035,52.0 1050,54.0 1065,56.0 1080,58.0 1095,59.9 1110,61.6 1125,63.2 1140,64.5 1155,65.6 1170,66.4 1185,66.8 1200,67.0" fill="none" stroke="url(#fw2)" stroke-width="1.6" stroke-dasharray="140 160">
+    <animate attributeName="stroke-dashoffset" values="0;300" dur="6.8s" repeatCount="indefinite"/>
+  </polyline>
+  <text x="600" y="34" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700" letter-spacing="1.2" class="mono">BUILT FOR CLINICAL CLARITY • REPRODUCIBLE SCIENCE • ZERO DATA LEAKAGE</text>
+  <text x="600" y="84" text-anchor="middle" fill="#64748b" font-size="10.5" class="mono">PhysioNet VTaC v1.1 (CC BY-SA 4.0)  •  github.com/AM-mirzanejad/ecg-vt-alarm-detection</text>
+</svg>

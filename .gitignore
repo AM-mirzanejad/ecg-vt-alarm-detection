@@ -55,3 +55,11 @@ outputs/*
 *.onnx
 mlruns/
 wandb/
+
+# Private recordings & local notes
+*.m4a
+*.mp3
+*.wav
+*.ogg
+*.aac
+private/

@@ -16,6 +16,7 @@
 <!-- RTL Quick Jump Navigation -->
 <p align="center" dir="rtl">
   <a href="https://am-mirzanejad.github.io/ecg-vt-alarm-detection/"><b>🖥️ آزمایشگاه زنده</b></a> &nbsp;·&nbsp;
+  <a href="https://am-mirzanejad.github.io/ecg-vt-alarm-detection/presentation.html"><b>🎤 ارائه تعاملی</b></a> &nbsp;·&nbsp;
   <a href="#-نتایج-نهایی-روی-داده-test-قفل‌شده-۴۸۲-رویداد-۲۲۶-بیمار"><b>📊 نتایج نهایی</b></a> &nbsp;·&nbsp;
   <a href="#-جریان-اجرای-پروژه-و-دیتاست"><b>⚡ معماری و دیتاست</b></a> &nbsp;·&nbsp;
   <a href="#-درخت-تصمیم-آنتروپی-۱۰۰۰-باره-با-هرس-ccp"><b>🌳 درخت ۱٬۰۰۰ باره</b></a> &nbsp;·&nbsp;

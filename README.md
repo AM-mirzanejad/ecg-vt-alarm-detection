@@ -30,6 +30,7 @@
 <!-- Quick Jump Navigation -->
 <p align="center">
   <a href="https://am-mirzanejad.github.io/ecg-vt-alarm-detection/"><b>🖥️ Live Lab</b></a> &nbsp;·&nbsp;
+  <a href="https://am-mirzanejad.github.io/ecg-vt-alarm-detection/presentation.html"><b>🎤 Slides (FA)</b></a> &nbsp;·&nbsp;
   <a href="#-final-test-results"><b>📊 Results</b></a> &nbsp;·&nbsp;
   <a href="#-animated-pipeline--architecture"><b>⚡ Pipeline</b></a> &nbsp;·&nbsp;
   <a href="#-dataset--zero-leakage-split"><b>🫀 Dataset</b></a> &nbsp;·&nbsp;

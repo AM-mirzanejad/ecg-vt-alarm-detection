@@ -7,6 +7,7 @@
 <p align="center">
   <a href="../README.md"><img src="https://img.shields.io/badge/Language-English-38bdf8?style=for-the-badge&labelColor=0a1120" alt="English README"/></a>
   <img src="../assets/readme/badge-lang-fa-active.png" alt="زبان فارسی (فعال)" height="28"/>
+  <a href="https://am-mirzanejad.github.io/ecg-vt-alarm-detection/"><img src="https://img.shields.io/badge/Live_Lab-Interactive_Demo-22d3ee?style=for-the-badge&labelColor=0a1120" alt="آزمایشگاه تعاملی زنده"/></a>
   <img src="https://img.shields.io/badge/Test_AUC-0.899-10f5a0?style=for-the-badge&labelColor=0a1120" alt="Test AUC 0.899"/>
   <img src="https://img.shields.io/badge/Clinical_Sens-92.0%25-ff4d6d?style=for-the-badge&labelColor=0a1120" alt="Clinical Sensitivity 92.0%"/>
   <img src="https://img.shields.io/badge/Leakage-ZERO-fbbf24?style=for-the-badge&labelColor=0a1120" alt="Zero Data Leakage"/>
@@ -14,6 +15,7 @@
 
 <!-- RTL Quick Jump Navigation -->
 <p align="center" dir="rtl">
+  <a href="https://am-mirzanejad.github.io/ecg-vt-alarm-detection/"><b>🖥️ آزمایشگاه زنده</b></a> &nbsp;·&nbsp;
   <a href="#-نتایج-نهایی-روی-داده-test-قفل‌شده-۴۸۲-رویداد-۲۲۶-بیمار"><b>📊 نتایج نهایی</b></a> &nbsp;·&nbsp;
   <a href="#-جریان-اجرای-پروژه-و-دیتاست"><b>⚡ معماری و دیتاست</b></a> &nbsp;·&nbsp;
   <a href="#-درخت-تصمیم-آنتروپی-۱۰۰۰-باره-با-هرس-ccp"><b>🌳 درخت ۱٬۰۰۰ باره</b></a> &nbsp;·&nbsp;

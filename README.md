@@ -9,6 +9,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Language-English-10f5a0?style=for-the-badge&labelColor=0a1120" alt="English Active"/>
   <a href="docs/README.fa.md"><img src="assets/readme/badge-lang-fa.png" alt="نسخه فارسی" height="28"/></a>
+  <a href="https://am-mirzanejad.github.io/ecg-vt-alarm-detection/"><img src="https://img.shields.io/badge/Live_Lab-Interactive_Demo-22d3ee?style=for-the-badge&labelColor=0a1120" alt="Open Live Interactive Workbench"/></a>
   <img src="https://img.shields.io/badge/Test_AUC-0.899-10f5a0?style=for-the-badge&labelColor=0a1120" alt="Test AUC 0.899"/>
   <img src="https://img.shields.io/badge/Clinical_Sens-92.0%25-ff4d6d?style=for-the-badge&labelColor=0a1120" alt="Clinical Sensitivity 92.0%"/>
   <img src="https://img.shields.io/badge/Leakage-ZERO-fbbf24?style=for-the-badge&labelColor=0a1120" alt="Zero Data Leakage"/>
@@ -28,6 +29,7 @@
 
 <!-- Quick Jump Navigation -->
 <p align="center">
+  <a href="https://am-mirzanejad.github.io/ecg-vt-alarm-detection/"><b>🖥️ Live Lab</b></a> &nbsp;·&nbsp;
   <a href="#-final-test-results"><b>📊 Results</b></a> &nbsp;·&nbsp;
   <a href="#-animated-pipeline--architecture"><b>⚡ Pipeline</b></a> &nbsp;·&nbsp;
   <a href="#-dataset--zero-leakage-split"><b>🫀 Dataset</b></a> &nbsp;·&nbsp;

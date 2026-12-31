@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>VTaC VT Alarm Decision Lab: Zero-Leakage ICU Telemetry Workbench</title>
+  <meta name="description" content="Interactive zero-leakage clinical ML workbench for true vs. false ICU ventricular tachycardia (VT) alarm detection on PhysioNet VTaC v1.1. Live threshold simulator, ROC curves, shift cost optimizer, custom CSV evaluator, and 1,000-iteration CCP decision tree explorer. Bilingual EN/FA."/>
+  <meta name="theme-color" content="#050b14"/>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg"/>
+  <link rel="preload" href="./fonts/Vazirmatn-Regular.ttf" as="font" type="font/ttf" crossorigin/>
+  <link rel="preload" href="./fonts/Vazirmatn-Bold.ttf" as="font" type="font/ttf" crossorigin/>
+  <link rel="stylesheet" href="./styles.css"/>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to workbench</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#lab">
+        <svg class="brand-ecg" viewBox="0 0 64 28" width="44" height="20" aria-hidden="true">
+          <path class="ecg-track" d="M2 15 H14 L19 9 L24 23 L30 3 L36 22 L41 12 L46 15 H62"/>
+          <path class="ecg-sweep" d="M2 15 H14 L19 9 L24 23 L30 3 L36 22 L41 12 L46 15 H62"/>
+        </svg>
+        <span class="brand-title">VTaC Alarm Lab</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary sections">
+        <a href="#lab" data-i18n="nav_lab">Simulator</a>
+        <a href="#optimizer" data-i18n="nav_opt">Shift Optimizer</a>
+        <a href="#trees" data-i18n="nav_trees">CCP Trees</a>
+        <a href="#benchmarks" data-i18n="nav_bench">Benchmarks</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="motion-toggle" aria-label="Pause waveform animation" title="Pause waveform animation">
+          <span id="motion-icon" aria-hidden="true">❚❚</span>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="fa" aria-pressed="false">فارسی</button>
+        </div>
+        <a class="repo-link" href="https://github.com/AM-mirzanejad/ecg-vt-alarm-detection" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><span class="repo-label">GitHub</span><span class="repo-short" aria-hidden="true">GH</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="workspace-head">
+      <div class="container head-grid">
+        <div>
+          <h1 data-i18n="hero_title">Separate real VT alarms from bedside noise</h1>
+          <p class="subtitle" data-i18n="hero_sub">
+            Interactive evaluation workbench built strictly from pre-alarm PhysioNet VTaC v1.1 predictions, with zero patient overlap and all metrics computed live in your browser.
+          </p>
+        </div>
+        <div class="split-summary" aria-label="Dataset split summary">
+          <div class="split-stat">
+            <span class="stat-val" dir="ltr">5,037</span>
+            <span class="stat-lbl" data-i18n="stat_events">Events (2,260 patients)</span>
+          </div>
+          <div class="split-stat">
+            <span class="stat-val mint" dir="ltr">0.899</span>
+            <span class="stat-lbl" data-i18n="stat_auc">Best test AUC (RF+SMOTE)</span>
+          </div>
+          <div class="split-stat">
+            <span class="stat-val rose" dir="ltr">92.0%</span>
+            <span class="stat-lbl" data-i18n="stat_sens">Safety sensitivity (RF @ 0.25)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container status-banner" id="load-error" role="alert" hidden></div>
+
+    <!-- Section 1: Live Threshold & ROC Simulator -->
+    <section class="section" id="lab" aria-labelledby="lab-heading">
+      <div class="container">
+        <div class="section-bar">
+          <div>
+            <h2 id="lab-heading" data-i18n="lab_title">Threshold and ROC simulator</h2>
+            <p class="muted" data-i18n="lab_sub">Move the decision threshold or switch splits to inspect the live trade-off between missed true alarms and false-alarm fatigue.</p>
+          </div>
+          <div class="segmented" role="group" aria-label="Dataset split" id="split-group">
+            <button type="button" data-split="test" aria-pressed="true" data-i18n="split_test">Official Test (482)</button>
+            <button type="button" data-split="val" aria-pressed="false" data-i18n="split_val">Validation (495)</button>
+            <button type="button" data-split="custom" aria-pressed="false" id="custom-split-btn" hidden data-i18n="split_custom">Custom CSV</button>
+          </div>
+        </div>
+
+        <div class="control-strip">
+          <div class="model-tabs" role="tablist" aria-label="Models" id="model-tabs"></div>
+
+          <div class="slider-panel">
+            <div class="slider-head">
+              <label for="threshold-slider" data-i18n="thr_label">Decision threshold</label>
+              <output id="threshold-out" for="threshold-slider" dir="ltr">0.50</output>
+            </div>
+            <input type="range" id="threshold-slider" min="0.05" max="0.95" step="0.01" value="0.50"/>
+            <div class="preset-row" role="group" aria-label="Threshold presets">
+              <button type="button" class="text-action" id="preset-default" data-i18n="preset_default">Default 0.50</button>
+              <button type="button" class="text-action" id="preset-val90" data-i18n="preset_val90">Val-locked ≥90% Sens</button>
+              <button type="button" class="text-action" id="preset-bestf1" data-i18n="preset_bestf1">Best F1 on split</button>
+              <button type="button" class="text-action accent" id="lock-val-btn" data-i18n="lock_val">Lock Val ≥90% → Apply on Test</button>
+            </div>
+            <p class="hint-line" id="threshold-note" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- Live Metrics Readout -->
+        <dl class="kpi-row" id="live-kpis">
+          <div class="kpi">
+            <dt data-i18n="m_sens">Sensitivity (Recall)</dt>
+            <dd><span id="kpi-sens" dir="ltr">—</span></dd>
+            <span class="kpi-sub"><span id="kpi-sens-frac" dir="ltr">—</span></span>
+          </div>
+          <div class="kpi">
+            <dt data-i18n="m_spec">Specificity</dt>
+            <dd><span id="kpi-spec" dir="ltr">—</span></dd>
+            <span class="kpi-sub"><span id="kpi-spec-frac" dir="ltr">—</span></span>
+          </div>
+          <div class="kpi">
+            <dt data-i18n="m_prec">Precision</dt>
+            <dd><span id="kpi-prec" dir="ltr">—</span></dd>
+            <span class="kpi-sub"><span id="kpi-prec-frac" dir="ltr">—</span></span>
+          </div>
+          <div class="kpi">
+            <dt data-i18n="m_f1">F1 score</dt>
+            <dd><span id="kpi-f1" dir="ltr">—</span></dd>
+            <span class="kpi-sub" id="kpi-acc">—</span>
+          </div>
+          <div class="kpi">
+            <dt data-i18n="m_auc">ROC AUC</dt>
+            <dd><span id="kpi-auc" dir="ltr">—</span></dd>
+            <span class="kpi-sub"><span id="kpi-model-name" dir="ltr">—</span></span>
+          </div>
+          <div class="kpi">
+            <dt data-i18n="m_silenced">False alarms silenced</dt>
+            <dd class="mint"><span id="kpi-silenced" dir="ltr">—</span></dd>
+            <span class="kpi-sub" id="kpi-missed">—</span>
+          </div>
+        </dl>
+
+        <!-- Primary Charts Grid -->
+        <div class="lab-grid">
+          <figure class="panel">
+            <figcaption class="panel-head">
+              <span data-i18n="roc_title">ROC curve across all models</span>
+              <span class="muted-sm" data-i18n="roc_hint">Click any curve legend to switch model</span>
+            </figcaption>
+            <div class="svg-wrap" id="roc-chart" dir="ltr"></div>
+            <div class="roc-legend" id="roc-legend"></div>
+          </figure>
+
+          <figure class="panel">
+            <figcaption class="panel-head">
+              <span data-i18n="cm_title">Confusion matrix at active threshold</span>
+              <span class="muted-sm" id="cm-split-meta" dir="ltr">n = 482</span>
+            </figcaption>
+            <div class="cm-grid" id="cm-grid">
+              <div class="cm-cell tp">
+                <span class="cm-code"><span dir="ltr">TP</span></span>
+                <strong><span id="cm-tp" dir="ltr">—</span></strong>
+                <span class="cm-desc" data-i18n="cm_tp">True VT caught</span>
+              </div>
+              <div class="cm-cell fn">
+                <span class="cm-code"><span dir="ltr">FN</span></span>
+                <strong><span id="cm-fn" dir="ltr">—</span></strong>
+                <span class="cm-desc" data-i18n="cm_fn">True VT missed (risk)</span>
+              </div>
+              <div class="cm-cell fp">
+                <span class="cm-code"><span dir="ltr">FP</span></span>
+                <strong><span id="cm-fp" dir="ltr">—</span></strong>
+                <span class="cm-desc" data-i18n="cm_fp">False alarm still rings</span>
+              </div>
+              <div class="cm-cell tn">
+                <span class="cm-code"><span dir="ltr">TN</span></span>
+                <strong><span id="cm-tn" dir="ltr">—</span></strong>
+                <span class="cm-desc" data-i18n="cm_tn">False alarm silenced</span>
+              </div>
+            </div>
+
+            <div class="subpanel-head">
+              <span data-i18n="grid_title">Simulated impact per 100 ICU alarms</span>
+              <span class="muted-sm" id="grid-summary" dir="ltr">—</span>
+            </div>
+            <div class="alarm-grid" id="alarm-dot-grid" role="img" aria-label="100 alarm simulation grid"></div>
+            <div class="dot-legend">
+              <span><i class="dot tp"></i><span data-i18n="leg_tp">Caught VT</span></span>
+              <span><i class="dot fn"></i><span data-i18n="leg_fn">Missed VT</span></span>
+              <span><i class="dot fp"></i><span data-i18n="leg_fp">Kept false</span></span>
+              <span><i class="dot tn"></i><span data-i18n="leg_tn">Silenced false</span></span>
+            </div>
+          </figure>
+        </div>
+
+        <!-- Probability Distribution Histogram -->
+        <figure class="panel wide-panel">
+          <figcaption class="panel-head">
+            <span data-i18n="hist_title">Predicted probability separation</span>
+            <span class="muted-sm" data-i18n="hist_sub">Amber line tracks your active threshold. Greater separation means cleaner alarm filtering.</span>
+          </figcaption>
+          <div class="svg-wrap" id="prob-hist-chart" dir="ltr"></div>
+          <div class="dot-legend">
+            <span><i class="dot fn"></i><span data-i18n="hist_true">True VT (label = 1)</span></span>
+            <span><i class="dot cyan"></i><span data-i18n="hist_false">False VT (label = 0)</span></span>
+            <span><i class="dot amber"></i><span data-i18n="hist_cut">Active threshold cutoff</span></span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 2: Clinical Shift Cost Optimizer + Local CSV Evaluator -->
+    <section class="section" id="optimizer" aria-labelledby="opt-heading">
+      <div class="container">
+        <div class="section-bar">
+          <div>
+            <h2 id="opt-heading" data-i18n="opt_title">Clinical shift cost optimizer</h2>
+            <p class="muted" data-i18n="opt_sub">Translate official test TPR and FPR into expected alarms per 12-hour ICU shift and find the threshold minimizing total clinical cost.</p>
+          </div>
+        </div>
+
+        <div class="opt-grid">
+          <div class="panel">
+            <div class="field-stack">
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="shift-alarms" data-i18n="opt_alarms">VT alarms per 12h shift</label>
+                  <output id="shift-alarms-out" for="shift-alarms" dir="ltr">100</output>
+                </div>
+                <input type="range" id="shift-alarms" min="20" max="500" step="10" value="100"/>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="shift-prev" data-i18n="opt_prev">True VT prevalence (%)</label>
+                  <output id="shift-prev-out" for="shift-prev" dir="ltr">28.4%</output>
+                </div>
+                <input type="range" id="shift-prev" min="5" max="50" step="0.1" value="28.4"/>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="shift-cost" data-i18n="opt_cost">Miss-to-false-alarm cost ratio</label>
+                  <output id="shift-cost-out" for="shift-cost" dir="ltr">5×</output>
+                </div>
+                <input type="range" id="shift-cost" min="1" max="20" step="1" value="5"/>
+              </div>
+            </div>
+
+            <div class="opt-result" id="opt-recommendation" aria-live="polite"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span data-i18n="opt_compare">Best model threshold comparison per shift</span>
+              <span class="muted-sm" data-i18n="opt_baseline">vs. no ML filter</span>
+            </div>
+            <div class="opt-rows" id="opt-model-rows"></div>
+            <div class="dot-legend">
+              <span><i class="dot mint"></i><span data-i18n="opt_leg_sil">False alarms silenced</span></span>
+              <span><i class="dot fp"></i><span data-i18n="opt_leg_kept">False alarms still ringing</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Client-Side CSV Upload -->
+        <div class="panel csv-panel">
+          <div class="csv-copy">
+            <h3 data-i18n="csv_title">Test your own model predictions locally</h3>
+            <p class="muted" data-i18n="csv_sub">Load a CSV file with <code>label</code> (0 or 1) and <code>prob</code> (0 to 1) columns. Processing happens entirely inside your browser; no data leaves your device.</p>
+          </div>
+          <div class="csv-actions">
+            <label class="primary-btn" for="csv-upload" data-i18n="csv_pick">Load CSV file</label>
+            <input type="file" id="csv-upload" accept=".csv,text/csv" class="visually-hidden"/>
+            <button type="button" class="text-action" id="csv-clear" hidden data-i18n="csv_clear">Remove custom CSV</button>
+            <span class="muted-sm" id="csv-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 1,000-Iteration CCP Decision Tree Explorer -->
+    <section class="section" id="trees" aria-labelledby="trees-heading">
+      <div class="container">
+        <div class="section-bar">
+          <div>
+            <h2 id="trees-heading" data-i18n="tree_title">1,000-iteration CCP decision tree explorer</h2>
+            <p class="muted" data-i18n="tree_sub">Inspect which physiological waveform features dominate top splits across 1,000 random train/val evaluations (test stayed strictly locked).</p>
+          </div>
+          <div class="segmented" role="group" aria-label="Sampling mode" id="sampling-group">
+            <button type="button" data-mode="without_replacement" aria-pressed="true" data-i18n="mode_no">Without replacement</button>
+            <button type="button" data-mode="with_replacement" aria-pressed="false" data-i18n="mode_with">With replacement</button>
+          </div>
+        </div>
+
+        <div class="tree-grid">
+          <div class="panel">
+            <div class="tabs-shell">
+              <div class="level-tabs" focusgroup="tablist nomemory" aria-label="Decision tree split depth" id="level-tabs">
+                <button type="button" role="tab" id="tab-l1" data-level="level1" aria-selected="true" focusgroupstart data-i18n="lvl1">Level 1 (Root)</button>
+                <button type="button" role="tab" id="tab-l2" data-level="level2" aria-selected="false" data-i18n="lvl2">Level 2</button>
+                <button type="button" role="tab" id="tab-l3" data-level="level3" aria-selected="false" data-i18n="lvl3">Level 3</button>
+              </div>
+              <div role="tabpanel" id="panel-features" aria-labelledby="tab-l1" tabindex="0">
+                <div class="panel-inner">
+                  <div class="svg-wrap" id="feature-bars"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <figure class="panel">
+            <figcaption class="panel-head">
+              <span data-i18n="ci_title">Mean and 95% CI sampling stability</span>
+              <span class="muted-sm" data-i18n="ci_sub">1,000 pruned entropy trees</span>
+            </figcaption>
+            <div class="svg-wrap" id="ci-chart" dir="ltr"></div>
+            <div class="dot-legend">
+              <span><i class="dot mint"></i><span data-i18n="mode_no">Without replacement</span></span>
+              <span><i class="dot amber"></i><span data-i18n="mode_with">With replacement</span></span>
+            </div>
+            <p class="hint-line" id="ci-takeaway"></p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Sortable Official Benchmark Table -->
+    <section class="section" id="benchmarks" aria-labelledby="bench-heading">
+      <div class="container">
+        <div class="section-bar">
+          <div>
+            <h2 id="bench-heading" data-i18n="bench_title">Official locked test benchmarks</h2>
+            <p class="muted" data-i18n="bench_sub">Evaluated once on 482 untouched events from 226 patients. Click any column header to sort, or load a row straight into the simulator.</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="bench-table-caption">
+          <table id="bench-table" class="data-table">
+            <caption id="bench-table-caption" class="visually-hidden" data-i18n="bench_title">Official locked test benchmarks</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-type="text"><button type="button" commandfor="bench-table" command="--sort" aria-description="Sortable" data-i18n="col_model">Model</button></th>
+                <th scope="col" data-type="text" data-i18n="col_mode">Mode</th>
+                <th scope="col" data-type="number"><button type="button" commandfor="bench-table" command="--sort" aria-description="Sortable" data-i18n="col_thr">Threshold</button></th>
+                <th scope="col" data-type="number"><button type="button" commandfor="bench-table" command="--sort" aria-description="Sortable" data-i18n="col_auc">AUC</button></th>
+                <th scope="col" data-type="number"><button type="button" commandfor="bench-table" command="--sort" aria-description="Sortable" data-i18n="col_acc">Accuracy</button></th>
+                <th scope="col" data-type="number"><button type="button" commandfor="bench-table" command="--sort" aria-description="Sortable" data-i18n="col_sens">Sensitivity</button></th>
+                <th scope="col" data-type="number"><button type="button" commandfor="bench-table" command="--sort" aria-description="Sortable" data-i18n="col_spec">Specificity</button></th>
+                <th scope="col" data-type="number"><button type="button" commandfor="bench-table" command="--sort" aria-description="Sortable" data-i18n="col_f1">F1</button></th>
+                <th scope="col" data-type="number"><button type="button" commandfor="bench-table" command="--sort" aria-description="Sortable" data-i18n="col_fp">FP</button></th>
+                <th scope="col" data-type="number"><button type="button" commandfor="bench-table" command="--sort" aria-description="Sortable" data-i18n="col_fn">FN</button></th>
+                <th scope="col" data-i18n="col_action">Action</th>
+              </tr>
+            </thead>
+            <tbody id="bench-tbody"></tbody>
+          </table>
+        </div>
+        <p id="sort-status" class="visually-hidden" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ECG VT Alarm Detection</strong>
+        <p class="muted-sm" data-i18n="footer_note">Educational clinical ML research workbench. Not a cleared medical device. Data source: PhysioNet VTaC v1.1 (CC BY-SA 4.0). Code: MIT License.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/AM-mirzanejad/ecg-vt-alarm-detection" target="_blank" rel="noopener noreferrer" data-i18n="link_repo">Repository</a>
+        <a href="https://github.com/AM-mirzanejad/ecg-vt-alarm-detection/blob/main/docs/README.fa.md" target="_blank" rel="noopener noreferrer" data-i18n="link_fa">Persian Guide</a>
+        <a href="https://github.com/AM-mirzanejad/ecg-vt-alarm-detection/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" data-i18n="link_rel">Release v1.0.0</a>
+        <a href="https://physionet.org/content/vtac/1.1/" target="_blank" rel="noopener noreferrer">PhysioNet VTaC v1.1</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
